@@ -11,13 +11,17 @@
 document.addEventListener('DOMContentLoaded', () => {
 
   // ========== Nieve interactiva en el hero (solo con el tema de Navidad) ==========
-  // Copos que caen y se apartan del cursor o del dedo. Se detiene fuera de pantalla y con la
-  // pestaña oculta, y no corre con «reducir movimiento» (queda la nieve fija del CSS).
+  // Una nube de polvo de nieve: miles de puntos finos, más densos en una franja diagonal que
+  // baja desde arriba a la derecha (deja más limpio el texto de la izquierda). Cada punto flota
+  // alrededor de su sitio, titila y cae muy despacio; el cursor o el dedo los aparta y vuelven
+  // solos. Encima caen unos pocos copos más grandes. Se pausa fuera de pantalla y con la pestaña
+  // oculta; con «reducir movimiento» no corre (queda la nieve fija del CSS).
+  // El polvo se pinta píxel a píxel en un ImageData: miles de fillRect por cuadro son lentos.
   (function xmasSnow() {
     if (!document.documentElement.classList.contains('xmas')) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var hero = document.querySelector('.hero');
-    if (!hero || !window.HTMLCanvasElement) return;
+    if (!hero || !window.HTMLCanvasElement || !window.Uint32Array) return;
     var cv = document.createElement('canvas');
     cv.className = 'xmas-snow';
     cv.setAttribute('aria-hidden', 'true');
@@ -26,42 +30,87 @@ document.addEventListener('DOMContentLoaded', () => {
     hero.insertBefore(cv, hero.firstChild);
     hero.classList.add('has-snow');
 
-    var W = 0, H = 0, dpr = 1, flakes = [], running = false, visible = true, raf = 0;
+    var W = 0, H = 0, dpr = 1, PW = 0, PH = 0, img = null, px = null;
+    var dust = [], flakes = [], running = false, visible = true, raf = 0, t = 0;
     var mouse = { x: -9999, y: -9999, on: false };
-    function size() {
+    var R = 140, R2 = R * R;                       // radio de empuje del cursor, en px CSS
+
+    // densidad de la nube en (u, v) ∈ [0,1]²: franja diagonal + halo arriba a la derecha
+    function density(u, v) {
+      var band = Math.exp(-Math.pow((v - (0.95 - u * 0.95)) / 0.24, 2));
+      var halo = Math.exp(-(Math.pow(u - 0.82, 2) + Math.pow(v - 0.18, 2)) / 0.09);
+      return Math.min(1, 0.04 + band * 0.85 + halo * 0.7);
+    }
+    function seed() {
       var r = hero.getBoundingClientRect();
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = r.width; H = r.height;
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var target = Math.round(Math.min(160, Math.max(40, W * H / 9000)));
-      while (flakes.length < target) flakes.push(make(true));
-      flakes.length = target;
+      PW = cv.width = Math.max(1, Math.round(W * dpr));
+      PH = cv.height = Math.max(1, Math.round(H * dpr));
+      img = ctx.createImageData(PW, PH);
+      px = new Uint32Array(img.data.buffer);
+      var n = Math.round(Math.min(9000, Math.max(1500, W * H / 120)));
+      dust = [];
+      var tries = 0;
+      while (dust.length < n && tries < n * 12) {
+        tries++;
+        var u = Math.random(), v = Math.random(), dn = density(u, v);
+        if (Math.random() > dn) continue;
+        var x = u * W, y = v * H;
+        dust.push({ hx: x, hy: y, x: x, y: y, vx: 0, vy: 0,
+          s: Math.random() < 0.1 ? 2 : 1,
+          a: (0.45 + Math.random() * 0.55) * (0.35 + 0.65 * dn),
+          ph: Math.random() * 6.283, sp: 0.6 + Math.random() * 1.6, fall: 0.04 + Math.random() * 0.12 });
+      }
+      var nf = Math.round(Math.min(40, Math.max(12, W / 40)));
+      flakes = [];
+      for (var i = 0; i < nf; i++) flakes.push(flake(true));
     }
-    function make(anywhere) {
-      var z = Math.random();                       // profundidad: copos cercanos más grandes y rápidos
-      return {
-        x: Math.random() * W, y: anywhere ? Math.random() * H : -10,
-        r: 0.8 + z * 2.6, vy: 0.25 + z * 0.9, vx: 0, sway: Math.random() * Math.PI * 2,
-        a: 0.35 + z * 0.55
-      };
+    function flake(anywhere) {
+      var z = Math.random();
+      return { x: Math.random() * W, y: anywhere ? Math.random() * H : -6, r: 1.4 + z * 2.2,
+        vy: 0.35 + z * 0.7, vx: 0, sw: Math.random() * 6.283, a: 0.45 + z * 0.45 };
+    }
+    function push(p) {
+      if (!mouse.on) return;
+      var dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+      if (d2 < R2 && d2 > 0.01) {
+        var d = Math.sqrt(d2), f = (1 - d / R) * 2.4;
+        p.vx += dx / d * f; p.vy += dy / d * f;
+      }
     }
     function step() {
-      ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = '#FFFFFF';
-      for (var i = 0; i < flakes.length; i++) {
-        var f = flakes[i];
-        f.sway += 0.012;
-        var dx = f.x - mouse.x, dy = f.y - mouse.y, d2 = dx * dx + dy * dy;
-        if (mouse.on && d2 < 14400) {               // 120 px alrededor del cursor
-          var d = Math.sqrt(d2) || 1, push = (120 - d) / 120;
-          f.vx += (dx / d) * push * 0.9;
-          f.y += (dy / d) * push * 1.2;
+      t += 0.016;
+      px.fill(0);
+      var S0 = Math.max(1, Math.round(dpr));        // un punto «1» ocupa ~1 px CSS
+      for (var i = 0; i < dust.length; i++) {
+        var p = dust[i];
+        p.hy += p.fall; if (p.hy > H + 4) { p.hy -= H + 8; p.y = p.hy; }   // baja despacio y vuelve arriba
+        var ox = Math.sin(t * 0.35 * p.sp + p.ph + p.hy * 0.004) * 6;
+        var oy = Math.cos(t * 0.3 * p.sp + p.ph + p.hx * 0.003) * 4;
+        push(p);
+        p.vx += (p.hx + ox - p.x) * 0.012; p.vy += (p.hy + oy - p.y) * 0.012;  // resorte al sitio
+        p.vx *= 0.9; p.vy *= 0.9;
+        p.x += p.vx; p.y += p.vy;
+        var A = (p.a * (0.65 + 0.35 * Math.sin(t * p.sp * 1.7 + p.ph)) * 255) | 0;   // titileo
+        var S = S0 * p.s, X = (p.x * dpr) | 0, Y = (p.y * dpr) | 0;
+        if (X < 0 || Y < 0 || X + S > PW || Y + S > PH) continue;
+        var col = ((A << 24) | 0xFFFFFF) >>> 0;     // blanco con alfa (RGBA little-endian)
+        for (var yy = 0; yy < S; yy++) {
+          var row = (Y + yy) * PW + X;
+          for (var xx = 0; xx < S; xx++) if ((px[row + xx] >>> 24) < A) px[row + xx] = col;
         }
+      }
+      ctx.putImageData(img, 0, 0);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#FFFFFF';
+      for (var j = 0; j < flakes.length; j++) {
+        var f = flakes[j];
+        f.sw += 0.012;
+        push(f);
         f.vx *= 0.94;
-        f.x += f.vx + Math.sin(f.sway) * 0.35;
-        f.y += f.vy;
-        if (f.y > H + 10 || f.x < -20 || f.x > W + 20) flakes[i] = make(false);
+        f.x += f.vx + Math.sin(f.sw) * 0.35; f.y += f.vy;
+        if (f.y > H + 8 || f.x < -20 || f.x > W + 20) flakes[j] = flake(false);
         ctx.globalAlpha = f.a;
         ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832); ctx.fill();
       }
@@ -82,14 +131,17 @@ document.addEventListener('DOMContentLoaded', () => {
     hero.addEventListener('touchmove', point, { passive: true });
     hero.addEventListener('pointerleave', function () { mouse.on = false; });
     hero.addEventListener('touchend', function () { mouse.on = false; });
-    window.addEventListener('resize', size);
+    var rz = 0;
+    window.addEventListener('resize', function () {
+      clearTimeout(rz);
+      rz = setTimeout(function () { var r = hero.getBoundingClientRect(); if (Math.abs(r.width - W) > 1 || Math.abs(r.height - H) > 40) seed(); }, 150);
+    });
     document.addEventListener('visibilitychange', sync);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (en) { visible = en[0].isIntersecting; sync(); }).observe(hero);
     }
-    size(); sync();
+    seed(); sync();
   })();
-
 
   // ========== Announcement bar · one config for the whole site ==========
   // The bar is INJECTED here on every page (no HTML copies to maintain).
