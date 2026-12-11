@@ -348,5 +348,14 @@
     "pop_title": "Sequence your whole plasmid",
     "pop_text": "WPS: backbone and insert in one service, no primers. From <strong>USD 9</strong> · <strong>€10</strong> per sample until 31 January 2027.",
     "pop_cta": "See WPS →"
+  },
+  "xmas_pop": {
+    "eyebrow": "Season’s greetings",
+    "title": "Thank you for trusting us this year",
+    "text": "It was a pleasure to support your projects in 2026. We wish you a very Merry Christmas and a Happy New Year 2027.",
+    "sign": "The Macrogen Iberoamérica team · Madrid and Santiago",
+    "ok": "Happy holidays!",
+    "close": "Close",
+    "img_alt": "Christmas tree shaped like a DNA double helix in a Macrogen lab"
   }
 }

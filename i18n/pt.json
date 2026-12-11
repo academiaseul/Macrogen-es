@@ -348,5 +348,14 @@
     "pop_title": "Sequencie o seu plasmídeo completo",
     "pop_text": "WPS: backbone e inserto num único serviço, sem primers. Desde <strong>USD 9</strong> · <strong>10 €</strong> por amostra até 31 de janeiro de 2027.",
     "pop_cta": "Ver WPS →"
+  },
+  "xmas_pop": {
+    "eyebrow": "Boas festas",
+    "title": "Obrigado por confiar em nós este ano",
+    "text": "Foi um prazer acompanhar os seus projetos em 2026. Desejamos-lhe um Feliz Natal e um próspero Ano Novo de 2027.",
+    "sign": "Equipa Macrogen Iberoamérica · Madrid e Santiago",
+    "ok": "Boas festas!",
+    "close": "Fechar",
+    "img_alt": "Árvore de Natal em forma de dupla hélice de ADN num laboratório Macrogen"
   }
 }

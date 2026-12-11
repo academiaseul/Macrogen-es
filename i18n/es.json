@@ -252,5 +252,14 @@
     "more": "Más información",
     "accept": "Aceptar",
     "reject": "Solo esenciales"
+  },
+  "xmas_pop": {
+    "eyebrow": "Felices fiestas",
+    "title": "Gracias por confiar en nosotros este año",
+    "text": "Fue un gusto acompañar tus proyectos en 2026. Te deseamos una muy feliz Navidad y un próspero Año Nuevo 2027.",
+    "sign": "Equipo Macrogen Iberoamérica · Madrid y Santiago",
+    "ok": "¡Felices fiestas!",
+    "close": "Cerrar",
+    "img_alt": "Árbol de Navidad con forma de doble hélice de ADN en un laboratorio Macrogen"
   }
 }

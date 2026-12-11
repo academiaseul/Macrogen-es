@@ -402,6 +402,75 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   })();
 
+  // ========== Saludo de Navidad · ventana centrada con el árbol de ADN ==========
+  // Solo con el tema de Navidad (html.xmas, hasta el 6-01-2027). Sale una vez por visitante, cuando
+  // ya no está el aviso de cookies; mientras no se haya cerrado, el pop-up de WPS no aparece.
+  // Cierra con la X, el botón, la tecla Esc o un clic fuera. Vista previa: ?showxmas=1.
+  const XMAS_KEY = 'mc_xmas_2026_closed';
+  const xmasForce = new URLSearchParams(location.search).get('showxmas') === '1';
+  let xmasPending = false;
+  (function xmasGreeting() {
+    if (!document.documentElement.classList.contains('xmas')) return;
+    if (xmasForce) { try { localStorage.removeItem(XMAS_KEY); } catch (e) {} }
+    let closed = false;
+    try { closed = localStorage.getItem(XMAS_KEY) === '1'; } catch (e) {}
+    if (closed) return;
+    if (!xmasForce && /contacto/.test(location.pathname)) return;   // no tapar el formulario
+    xmasPending = true;
+
+    function show() {
+      const lastFocus = document.activeElement;
+      const ov = document.createElement('div');
+      ov.className = 'xmas-overlay';
+      ov.setAttribute('translate', 'no');   // textos curados en i18n/*.json
+      ov.innerHTML = `
+        <div class="xmas-modal" role="dialog" aria-modal="true" aria-labelledby="xmas-title">
+          <button type="button" class="xmas-close" aria-label="Cerrar" data-i18n-attr="aria-label:xmas_pop.close">×</button>
+          <img class="xmas-img" src="${PATH_PREFIX}assets/img/navidad/arbol-adn.webp" width="567" height="619" alt="Árbol de Navidad con forma de doble hélice de ADN en un laboratorio Macrogen" data-i18n-attr="alt:xmas_pop.img_alt">
+          <div class="xmas-body">
+            <p class="xmas-eyebrow" data-i18n="xmas_pop.eyebrow">Felices fiestas</p>
+            <h2 class="xmas-title" id="xmas-title" data-i18n="xmas_pop.title">Gracias por confiar en nosotros este año</h2>
+            <p class="xmas-text" data-i18n="xmas_pop.text">Fue un gusto acompañar tus proyectos en 2026. Te deseamos una muy feliz Navidad y un próspero Año Nuevo 2027.</p>
+            <p class="xmas-sign" data-i18n="xmas_pop.sign">Equipo Macrogen Iberoamérica · Madrid y Santiago</p>
+            <button type="button" class="xmas-ok" data-i18n="xmas_pop.ok">¡Felices fiestas!</button>
+          </div>
+        </div>`;
+      function close() {
+        try { localStorage.setItem(XMAS_KEY, '1'); } catch (e) {}
+        document.removeEventListener('keydown', onKey);
+        ov.classList.remove('is-open');
+        document.documentElement.classList.remove('xmas-modal-open');
+        setTimeout(() => ov.remove(), 250);
+        if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+      }
+      function onKey(e) {
+        if (e.key === 'Escape') { close(); return; }
+        if (e.key === 'Tab') {   // el foco no sale de la ventana
+          const f = [...ov.querySelectorAll('button')];
+          if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+          else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+        }
+      }
+      ov.addEventListener('click', e => { if (e.target === ov) close(); });
+      ov.querySelector('.xmas-close').addEventListener('click', close);
+      ov.querySelector('.xmas-ok').addEventListener('click', close);
+      document.addEventListener('keydown', onKey);
+      document.body.appendChild(ov);
+      document.documentElement.classList.add('xmas-modal-open');
+      if (window.MacrogenI18n) window.MacrogenI18n.setLanguage(window.MacrogenI18n.getLanguage());
+      requestAnimationFrame(() => { ov.classList.add('is-open'); ov.querySelector('.xmas-ok').focus({ preventScroll: true }); });
+    }
+
+    const started = Date.now();
+    const timer = setInterval(() => {
+      const waited = Date.now() - started;
+      if (waited > 120000) { clearInterval(timer); return; }
+      if (waited < 1800 || document.querySelector('.promo-overlay, .consent-banner')) return;
+      clearInterval(timer);
+      show();
+    }, 300);
+  })();
+
   // ========== WPS launch: "Nuevo" marks in the menu + corner pop-up ==========
   // Launch prices run until WPS_LAUNCH.ends (31 Jan 2027, inclusive, local time); after that the
   // marks and the pop-up stop on their own. The pop-up waits for the PROMO10 modal and the consent
@@ -425,6 +494,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let closed = false;
     try { closed = localStorage.getItem(STORAGE_KEY) === '1'; } catch (e) {}
     if (closed) return;
+    if (!force && xmasPending) return;   // este año manda el saludo de Navidad: el pop-up de WPS espera a la próxima visita
 
     function show() {
       const pop = document.createElement('aside');
