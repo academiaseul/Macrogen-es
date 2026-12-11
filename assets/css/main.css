@@ -2965,10 +2965,11 @@ html.xmas {
   --mc-navy-ink: #0B3D2A;          /* títulos y texto «navy» sobre blanco */
   --mc-light-blue: #CFE3D6;        /* texto secundario sobre verde */
 
-  /* acento: turquesa → rojo navideño */
-  --mc-teal: #E23A4E;              /* rellenos, líneas, foco sobre oscuro */
-  --mc-teal-ink: #A80F26;          /* texto rojo sobre blanco (AA) */
-  --mc-teal-soft: #FFF1F3;
+  /* acento: turquesa → verde menta. Sin texto rojo: en Corea escribir nombres en rojo
+     se asocia a la muerte, así que el rojo queda solo en botones, franjas y detalles. */
+  --mc-teal: #8FD3A6;              /* líneas, foco y texto de acento sobre verde */
+  --mc-teal-ink: #1E6B3A;          /* texto de acento sobre blanco (AA) */
+  --mc-teal-soft: #EEF6F0;
 
   --mc-red: #C8102E;
   --mc-green-soft: #EEF6F0;
@@ -2984,17 +2985,18 @@ html.xmas[data-theme="dark"] {
   --mc-line: #1C4331;
   --mc-line-strong: #2C5C45;
   --mc-navy-ink: #BFE3CC;
-  --mc-teal-ink: #FF8A98;
-  --mc-teal-soft: #3A1219;
+  --mc-teal-ink: #9FDDB5;
+  --mc-teal-soft: #12301F;
 }
 
-/* acento sobre fondo verde: rojo claro legible (el rojo puro no da contraste) */
+/* títulos y rótulos sobre verde en blanco (nunca en rojo) */
 html.xmas .hero h1 .accent,
 html.xmas .hero .eyebrow,
 html.xmas .cta-banner .eyebrow,
 html.xmas .newsletter-box .eyebrow,
 html.xmas .launch-bar .lb-cta,
-html.xmas .site-footer a:hover { color: #FFB3BD; }
+html.xmas .site-footer a:hover { color: #FFFFFF; }
+html.xmas .hero h1 .accent { text-decoration: underline; text-decoration-color: rgba(143, 211, 166, .7); text-decoration-thickness: 3px; text-underline-offset: 8px; }
 html.xmas .hero::after { background: repeating-linear-gradient(90deg, #C8102E 0 28px, #FFFFFF 28px 36px, #84BD00 36px 64px, #FFFFFF 64px 72px); height: 4px; }
 
 /* botón principal rojo, como el correo */
@@ -3011,8 +3013,8 @@ html.xmas .launch-bar .lb-cta { color: #fff; }
 html.xmas .launch-bar .lb-tag { background: #0B3D2A; color: #fff; }
 html.xmas .site-header { border-bottom: 0; box-shadow: 0 3px 0 -1px #fff, 0 4px 0 #C8102E, 0 6px 0 #0B3D2A; }
 
-/* copos discretos en el hero (decorativos, sin animación) */
-html.xmas .hero::before {
+/* copos fijos de respaldo: solo si no corre la nieve animada (sin JS o movimiento reducido) */
+html.xmas .hero:not(.has-snow)::before {
   background-image:
     radial-gradient(circle, rgba(255,255,255,.55) 1.4px, transparent 1.8px),
     radial-gradient(circle, rgba(255,255,255,.30) 1px, transparent 1.4px),
@@ -3024,7 +3026,7 @@ html.xmas .hero::before {
 
 /* menú activo y CTA del header */
 html.xmas .nav-menu a.active::after { background: #C8102E; }
-html.xmas .nav-menu li.nav-cta a.btn { border-color: #C8102E; color: #A80F26; }
+html.xmas .nav-menu li.nav-cta a.btn { border-color: #C8102E; color: #0B3D2A; }
 html.xmas .nav-menu li.nav-cta a.btn:hover { background: #C8102E; color: #fff; border-color: #C8102E; }
 html.xmas .lang-seg.is-active { background: #0B3D2A; }
 
@@ -3032,4 +3034,8 @@ html.xmas .lang-seg.is-active { background: #0B3D2A; }
 html.xmas .site-footer { border-top: 4px solid #C8102E; }
 
 /* sello «Navidad» junto al logo */
-html.xmas .nav-logo .region-tag { color: #C8102E; }
+html.xmas .nav-logo .region-tag { color: #0B3D2A; }
+html.xmas[data-theme="dark"] .nav-logo .region-tag { color: #FFFFFF; }
+
+/* nieve interactiva en el hero (canvas de main.js): bajo el contenido, sin capturar clics */
+html.xmas .hero .xmas-snow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
