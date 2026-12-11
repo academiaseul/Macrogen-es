@@ -2948,3 +2948,88 @@ html { scrollbar-color: var(--mc-navy-ink) var(--mc-bg); scrollbar-width: auto; 
 .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .table-hint{display:none;font-family:var(--mc-font-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mc-mute-2);margin:0 0 6px}
 @media (max-width:720px){.table-hint{display:block}}
+
+/* =========================================================================
+   Navidad 2026 · tema estacional (verde pino, rojo, blanco)
+   Paleta del correo «Prepago Navidad 2026»: verde #0B3D2A / #0F5132,
+   rojo #C8102E / #A80F26, blanco, menta #EEF6F0.
+   Solo cambia tokens --mc-* y unos pocos detalles: se activa con la clase
+   html.xmas (main.js) y se retira quitando este archivo y la clase.
+   ========================================================================= */
+
+html.xmas {
+  /* superficies oscuras: azul Macrogen → verde pino */
+  --mc-navy: #0B3D2A;
+  --mc-navy-700: #0F5132;
+  --mc-navy-900: #072A1C;
+  --mc-navy-ink: #0B3D2A;          /* títulos y texto «navy» sobre blanco */
+  --mc-light-blue: #CFE3D6;        /* texto secundario sobre verde */
+
+  /* acento: turquesa → rojo navideño */
+  --mc-teal: #E23A4E;              /* rellenos, líneas, foco sobre oscuro */
+  --mc-teal-ink: #A80F26;          /* texto rojo sobre blanco (AA) */
+  --mc-teal-soft: #FFF1F3;
+
+  --mc-red: #C8102E;
+  --mc-green-soft: #EEF6F0;
+  --mc-bg: #F6FAF7;                /* paneles claros con un toque menta */
+  --mc-bg-2: #EEF6F0;
+  --mc-line: #DCE8E0;
+  --mc-line-strong: #B7CDBF;
+}
+html.xmas[data-theme="dark"] {
+  --mc-bg: #071E15;
+  --mc-bg-2: #0A2A1D;
+  --mc-white: #0C2619;
+  --mc-line: #1C4331;
+  --mc-line-strong: #2C5C45;
+  --mc-navy-ink: #BFE3CC;
+  --mc-teal-ink: #FF8A98;
+  --mc-teal-soft: #3A1219;
+}
+
+/* acento sobre fondo verde: rojo claro legible (el rojo puro no da contraste) */
+html.xmas .hero h1 .accent,
+html.xmas .hero .eyebrow,
+html.xmas .cta-banner .eyebrow,
+html.xmas .newsletter-box .eyebrow,
+html.xmas .launch-bar .lb-cta,
+html.xmas .site-footer a:hover { color: #FFB3BD; }
+html.xmas .hero::after { background: repeating-linear-gradient(90deg, #C8102E 0 28px, #FFFFFF 28px 36px, #84BD00 36px 64px, #FFFFFF 64px 72px); height: 4px; }
+
+/* botón principal rojo, como el correo */
+html.xmas .btn-primary,
+html.xmas .btn-navy,
+html.xmas .btn-order { background: #C8102E; border-color: #C8102E; color: #fff; }
+html.xmas .btn-primary:hover,
+html.xmas .btn-navy:hover,
+html.xmas .btn-order:hover { background: #A80F26; border-color: #A80F26; color: #fff; }
+
+/* barra superior roja y franja bajo el menú */
+html.xmas .launch-bar { background: #C8102E; border-bottom-color: rgba(255,255,255,.25); }
+html.xmas .launch-bar .lb-cta { color: #fff; }
+html.xmas .launch-bar .lb-tag { background: #0B3D2A; color: #fff; }
+html.xmas .site-header { border-bottom: 0; box-shadow: 0 3px 0 -1px #fff, 0 4px 0 #C8102E, 0 6px 0 #0B3D2A; }
+
+/* copos discretos en el hero (decorativos, sin animación) */
+html.xmas .hero::before {
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.55) 1.4px, transparent 1.8px),
+    radial-gradient(circle, rgba(255,255,255,.30) 1px, transparent 1.4px),
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 120px 120px, 70px 70px, 64px 64px, 64px 64px;
+  background-position: 0 0, 35px 40px, 0 0, 0 0;
+}
+
+/* menú activo y CTA del header */
+html.xmas .nav-menu a.active::after { background: #C8102E; }
+html.xmas .nav-menu li.nav-cta a.btn { border-color: #C8102E; color: #A80F26; }
+html.xmas .nav-menu li.nav-cta a.btn:hover { background: #C8102E; color: #fff; border-color: #C8102E; }
+html.xmas .lang-seg.is-active { background: #0B3D2A; }
+
+/* pie: verde con franja roja arriba */
+html.xmas .site-footer { border-top: 4px solid #C8102E; }
+
+/* sello «Navidad» junto al logo */
+html.xmas .nav-logo .region-tag { color: #C8102E; }

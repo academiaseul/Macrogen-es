@@ -1,6 +1,13 @@
 // Macrogen Iberoamérica - main.js
 // Mobile nav · counters · country selector · Formspree real email submission
 
+// ========== Tema de Navidad · verde, rojo y blanco (estilos en main.css, html.xmas) ==========
+// Se apaga solo desde el 7 de enero de 2027. Para retirarlo antes, borra este bloque.
+(function xmasTheme() {
+  var END = new Date('2027-01-07T00:00:00-03:00');
+  if (new Date() < END || /[?&]xmas=1/.test(location.search)) document.documentElement.classList.add('xmas');
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
 
   // ========== Announcement bar · one config for the whole site ==========
