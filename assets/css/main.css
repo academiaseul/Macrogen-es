@@ -2950,19 +2950,19 @@ html { scrollbar-color: var(--mc-navy-ink) var(--mc-bg); scrollbar-width: auto; 
 @media (max-width:720px){.table-hint{display:block}}
 
 /* =========================================================================
-   Navidad 2026 · tema estacional (verde pino, rojo, blanco)
-   Paleta del correo «Prepago Navidad 2026»: verde #0B3D2A / #0F5132,
+   Navidad 2026 · tema estacional (verde Pantone 349 C, rojo, blanco)
+   Paleta del correo «Prepago Navidad 2026»: verde #046A38 / #035A2F,
    rojo #C8102E / #A80F26, blanco, menta #EEF6F0.
    Solo cambia tokens --mc-* y unos pocos detalles: se activa con la clase
    html.xmas (main.js) y se retira quitando este archivo y la clase.
    ========================================================================= */
 
 html.xmas {
-  /* superficies oscuras: azul Macrogen → verde pino */
-  --mc-navy: #0B3D2A;
-  --mc-navy-700: #0F5132;
-  --mc-navy-900: #072A1C;
-  --mc-navy-ink: #0B3D2A;          /* títulos y texto «navy» sobre blanco */
+  /* superficies oscuras: azul Macrogen → verde Pantone 349 C (#046A38) */
+  --mc-navy: #046A38;
+  --mc-navy-700: #035A2F;
+  --mc-navy-900: #024A27;
+  --mc-navy-ink: #046A38;          /* títulos y texto «navy» sobre blanco */
   --mc-light-blue: #CFE3D6;        /* texto secundario sobre verde */
 
   /* acento: turquesa → verde menta. Sin texto rojo: en Corea escribir nombres en rojo
@@ -3010,8 +3010,8 @@ html.xmas .btn-order:hover { background: #A80F26; border-color: #A80F26; color: 
 /* barra superior roja y franja bajo el menú */
 html.xmas .launch-bar { background: #C8102E; border-bottom-color: rgba(255,255,255,.25); }
 html.xmas .launch-bar .lb-cta { color: #fff; }
-html.xmas .launch-bar .lb-tag { background: #0B3D2A; color: #fff; }
-html.xmas .site-header { border-bottom: 0; box-shadow: 0 3px 0 -1px #fff, 0 4px 0 #C8102E, 0 6px 0 #0B3D2A; }
+html.xmas .launch-bar .lb-tag { background: #046A38; color: #fff; }
+html.xmas .site-header { border-bottom: 0; box-shadow: 0 3px 0 -1px #fff, 0 4px 0 #C8102E, 0 6px 0 #046A38; }
 
 /* copos fijos de respaldo: solo si no corre la nieve animada (sin JS o movimiento reducido) */
 html.xmas .hero:not(.has-snow)::before {
@@ -3026,40 +3026,40 @@ html.xmas .hero:not(.has-snow)::before {
 
 /* menú activo y CTA del header */
 html.xmas .nav-menu a.active::after { background: #C8102E; }
-html.xmas .nav-menu li.nav-cta a.btn { border-color: #C8102E; color: #0B3D2A; }
+html.xmas .nav-menu li.nav-cta a.btn { border-color: #C8102E; color: #046A38; }
 html.xmas .nav-menu li.nav-cta a.btn:hover { background: #C8102E; color: #fff; border-color: #C8102E; }
-html.xmas .lang-seg.is-active { background: #0B3D2A; }
+html.xmas .lang-seg.is-active { background: #046A38; }
 
 /* pie: verde con franja roja arriba */
 html.xmas .site-footer { border-top: 4px solid #C8102E; }
 
 /* sello «Navidad» junto al logo */
-html.xmas .nav-logo .region-tag { color: #0B3D2A; }
+html.xmas .nav-logo .region-tag { color: #046A38; }
 html.xmas[data-theme="dark"] .nav-logo .region-tag { color: #FFFFFF; }
 
 /* nieve interactiva en el hero (canvas de main.js): bajo el contenido, sin capturar clics */
 html.xmas .hero .xmas-snow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
 
 /* Árbol de Navidad de ADN (assets/img/navidad/arbol-adn.webp) en el pop-up y en la franja previa al pie */
-html.xmas .wps-pop { background: #0B3D2A; border-top: 0; padding-top: 0; overflow: hidden; }
+html.xmas .wps-pop { background: #046A38; border-top: 0; padding-top: 0; overflow: hidden; }
 html.xmas .wps-pop::before {
   content: ''; display: block; height: 210px; margin: 0 -20px 16px;
-  background: linear-gradient(180deg, rgba(11, 61, 42, 0) 55%, #0B3D2A 100%), url('../img/navidad/arbol-adn.webp') 56% 4% / 135% auto no-repeat;
+  background: linear-gradient(180deg, rgba(4, 106, 56, 0) 55%, #046A38 100%), url('../img/navidad/arbol-adn.webp') 56% 4% / 135% auto no-repeat;
   border-bottom: 3px solid #C8102E;
 }
 html.xmas .wps-pop-eyebrow { color: #FFFFFF; }
 html.xmas .wps-pop-text { color: #CFE3D6; }
 html.xmas .wps-pop .wps-pop-cta { background: #C8102E; color: #FFFFFF; }
-html.xmas .wps-pop .wps-pop-cta:hover { background: #FFFFFF; color: #0B3D2A; }
-html.xmas .wps-pop-close { color: #FFFFFF; background: rgba(11, 61, 42, .55); border-radius: 50%; top: 8px; right: 8px; }
+html.xmas .wps-pop .wps-pop-cta:hover { background: #FFFFFF; color: #046A38; }
+html.xmas .wps-pop-close { color: #FFFFFF; background: rgba(4, 106, 56, .55); border-radius: 50%; top: 8px; right: 8px; }
 
 html.xmas .cta-banner {
   text-align: left;
   padding: 64px 46% 64px 56px;
   background:
-    linear-gradient(90deg, #0B3D2A 0%, #0B3D2A 50%, rgba(11, 61, 42, .6) 62%, rgba(11, 61, 42, 0) 78%),
+    linear-gradient(90deg, #046A38 0%, #046A38 50%, rgba(4, 106, 56, .6) 62%, rgba(4, 106, 56, 0) 78%),
     url('../img/navidad/arbol-adn.webp') right center / auto 125% no-repeat,
-    #0B3D2A;
+    #046A38;
   border-bottom: 4px solid #C8102E;
 }
 html.xmas .cta-banner::before { display: none; }
@@ -3070,9 +3070,9 @@ html.xmas .cta-banner .hero-actions { justify-content: flex-start !important; }
     text-align: center;
     padding: 330px 24px 48px;
     background:
-      linear-gradient(180deg, rgba(11, 61, 42, 0) 0%, rgba(11, 61, 42, 0) 40%, #0B3D2A 58%),
+      linear-gradient(180deg, rgba(4, 106, 56, 0) 0%, rgba(4, 106, 56, 0) 40%, #046A38 58%),
       url('../img/navidad/arbol-adn.webp') center top / 100% auto no-repeat,
-      #0B3D2A;
+      #046A38;
   }
   html.xmas .cta-banner p { margin-left: auto; margin-right: auto; }
   html.xmas .cta-banner .hero-actions { justify-content: center !important; }
@@ -3083,7 +3083,7 @@ html.xmas .cta-banner .hero-actions { justify-content: flex-start !important; }
   position: fixed; inset: 0; z-index: 9500;
   display: flex; align-items: center; justify-content: center;
   padding: 16px;
-  background: rgba(4, 22, 15, .72);
+  background: rgba(2, 40, 21, .72);
   backdrop-filter: blur(3px);
   opacity: 0; transition: opacity .25s var(--mc-ease);
 }
@@ -3095,7 +3095,7 @@ html.xmas-modal-open { overflow: hidden; }
   max-height: calc(100vh - 32px);
   max-height: calc(100dvh - 32px);
   overflow-y: auto;
-  background: #0B3D2A;
+  background: #046A38;
   border-radius: 10px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
   transform: translateY(12px) scale(.98); transition: transform .3s var(--mc-ease);
@@ -3119,9 +3119,9 @@ html.xmas-modal-open { overflow: hidden; }
 .xmas-close {
   position: absolute; top: 10px; right: 10px; z-index: 1;
   width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%;
-  background: rgba(11, 61, 42, .7); color: #FFFFFF; font-size: 22px; line-height: 1; cursor: pointer;
+  background: rgba(4, 106, 56, .7); color: #FFFFFF; font-size: 22px; line-height: 1; cursor: pointer;
 }
-.xmas-close:hover { background: #0B3D2A; }
+.xmas-close:hover { background: #046A38; }
 .xmas-ok:focus-visible, .xmas-close:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; }
 @media (max-height: 720px) { .xmas-img { width: auto; max-width: 100%; max-height: 46vh; margin: 0 auto; } }
 @media (prefers-reduced-motion: reduce) { .xmas-overlay, .xmas-modal { transition: none; } }
