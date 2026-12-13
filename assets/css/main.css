@@ -2953,8 +2953,11 @@ html { scrollbar-color: var(--mc-navy-ink) var(--mc-bg); scrollbar-width: auto; 
    Navidad 2026 · tema estacional (verde Pantone 349 C, rojo, blanco)
    Paleta del correo «Prepago Navidad 2026»: verde #046A38 / #035A2F,
    rojo #C8102E / #A80F26, blanco, menta #EEF6F0.
-   Solo cambia tokens --mc-* y unos pocos detalles: se activa con la clase
-   html.xmas (main.js) y se retira quitando este archivo y la clase.
+   Solo cambia tokens --mc-* y unos pocos detalles. Se activa con la clase html.xmas, que
+   pone main.js (xmasTheme) hasta el 6-01-2027; después estas reglas quedan sin efecto.
+   Para retirarlo del todo: borrar este bloque hasta el final del archivo, los bloques
+   xmasTheme / xmasSnow / xmasGreeting de main.js, la línea «xmasPending» del pop-up de
+   WPS, «xmas_pop» de i18n/*.json y assets/img/navidad/. Sin texto rojo (ver CLAUDE.md).
    ========================================================================= */
 
 html.xmas {
@@ -3028,7 +3031,14 @@ html.xmas .hero:not(.has-snow)::before {
 html.xmas .nav-menu a.active::after { background: #C8102E; }
 html.xmas .nav-menu li.nav-cta a.btn { border-color: #C8102E; color: #046A38; }
 html.xmas .nav-menu li.nav-cta a.btn:hover { background: #C8102E; color: #fff; border-color: #C8102E; }
-html.xmas .lang-seg.is-active { background: #046A38; }
+html.xmas .lang-seg.is-active,
+html.xmas .lang-seg.is-active:hover { background: #046A38; color: #FFFFFF; }
+
+/* modo oscuro: cabecera y subnavegación verde muy oscuro (no el azul del tema base) y CTA legible */
+html.xmas[data-theme="dark"] .site-header,
+html.xmas[data-theme="dark"] .service-subnav { background: rgba(7, 30, 21, .97); }
+html.xmas[data-theme="dark"] .nav-menu li.nav-cta a.btn { color: #FFFFFF; background: transparent; }
+html.xmas[data-theme="dark"] .nav-menu li.nav-cta a.btn:hover { background: #C8102E; }
 
 /* pie: verde con franja roja arriba */
 html.xmas .site-footer { border-top: 4px solid #C8102E; }
