@@ -3,10 +3,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as E from '../../../assets/geneword/engine.js';
-import { T, CATS, SERVICES, serviceFor, resourceFor } from '../../../assets/geneword/strings.js';
+import { T, CATS, SERVICES, catLabel, serviceFor, resourceFor } from '../../../assets/geneword/strings.js';
 
 const root = new URL('../../../', import.meta.url);
-const load = lang => ({ a: JSON.parse(fs.readFileSync(new URL(`assets/geneword/data/answers-${lang}.json`, root), 'utf8')), g: new Set(fs.readFileSync(new URL(`assets/geneword/data/guesses-${lang}.txt`, root), 'utf8').split(/\r?\n/).filter(Boolean)) });
+const load = lang => ({ a: JSON.parse(fs.readFileSync(new URL(`assets/geneword/data/answers-${lang}.json`, root), 'utf8')), g: new Set(fs.readFileSync(new URL(`assets/geneword/data/guesses-${E.WORDS[lang]}.txt`, root), 'utf8').split(/\r?\n/).filter(Boolean)) });
 
 for (const lang of E.LANGS) {
   const { a, g } = load(lang);
@@ -43,11 +43,20 @@ test('los tres idiomas tienen las mismas claves de interfaz', () => {
   assert.equal(k('es'), k('en')); assert.equal(k('es'), k('pt'));
   for (const l of E.LANGS) assert.equal(T[l].won.length, E.ROWS);
 });
+test('coreano: mismas palabras y mismo orden que el inglés, con fichas en coreano', () => {
+  const en = load('en').a, ko = load('ko').a;
+  assert.deepEqual(ko.daily, en.daily.map(id => 'ko-' + id.slice(3)));
+  assert.deepEqual(ko.entries.map(e => e.n), en.entries.map(e => e.n));
+  for (const e of ko.entries) { assert.ok(/[\uAC00-\uD7A3]/.test(e.def) && /[\uAC00-\uD7A3]/.test(e.hint), e.a + ' sin texto coreano'); assert.ok(!e.hint.toUpperCase().includes(e.n), 'la pista revela ' + e.a); }
+});
+test('categorías, servicios y lecturas tienen etiqueta en los cuatro idiomas', () => {
+  for (const l of E.LANGS) { for (const c of Object.keys(CATS)) assert.ok(catLabel(c, l)); for (const s of Object.keys(SERVICES)) { assert.ok(serviceFor({ svc: s }, l).label, s + ' ' + l); assert.ok(resourceFor({ svc: s, c: '' }, l).label); } }
+});
 test('la página usa sólo claves de texto que existen', () => {
   const html = fs.readFileSync(new URL('recursos/geneword.html', root), 'utf8');
   for (const m of html.matchAll(/data-gw(?:-aria|-title)?="([^"]+)"/g)) assert.ok(typeof T.es[m[1]] === 'string', m[1]);
 });
 test('los primeros 60 retos diarios no coinciden entre idiomas', () => {
-  const d = Object.fromEntries(E.LANGS.map(l => [l, load(l).a.daily]));
-  for (let i = 0; i < 60; i++) assert.equal(new Set(E.LANGS.map(l => d[l][i].slice(3))).size, 3, 'día ' + (i + 1));
+  const own = ['es', 'en', 'pt'], d = Object.fromEntries(own.map(l => [l, load(l).a.daily]));
+  for (let i = 0; i < 60; i++) assert.equal(new Set(own.map(l => d[l][i].slice(3))).size, 3, 'día ' + (i + 1));
 });

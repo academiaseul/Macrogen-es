@@ -3,7 +3,7 @@
 import * as E from './engine.js';
 import { T, CATS, catLabel, serviceFor, resourceFor } from './strings.js';
 
-const V = '20261223c', PAGE_URL = 'https://macrogen-es.com/recursos/geneword';
+const V = '20261224a', PAGE_URL = 'https://macrogen-es.com/recursos/geneword';
 const $ = id => document.getElementById(id);
 const root = $('gw');
 const el = (tag, props = {}, kids = []) => { const n = document.createElement(tag); for (const k in props) { if (k === 'text') n.textContent = props[k]; else if (k === 'class') n.className = props[k]; else n.setAttribute(k, props[k]); } [].concat(kids).forEach(c => c && n.append(c)); return n; };
@@ -15,14 +15,15 @@ function track(name, params = {}) {
   try { if (localStorage.getItem('mc_consent') !== 'granted' || typeof window.gtag !== 'function') return; window.gtag('event', name, { game_mode: S.mode, game_lang: S.lang, ...params }); } catch (e) {}
 }
 
-const toLang = l => l === 'ko' ? 'en' : E.LANGS.includes(l) ? l : null;
+const toLang = l => E.LANGS.includes(l) ? l : null;
 function initialLang() { try { const u = toLang(new URLSearchParams(location.search).get('lang')); if (u) return u; const s = toLang(localStorage.getItem('mc_lang')); if (s) return s; } catch (e) {} return 'es'; }
 
-const prefs = store.get('prefs', {});
-const S = { lang: initialLang(), mode: prefs.mode === 'practice' ? 'practice' : 'daily', hc: !!prefs.hc, cat: prefs.cat || '', diff: prefs.diff || 0, data: {}, game: null, entry: null, busy: false, loadToken: 0, timer: 0, toastTimer: 0 };
+const prefs = store.get('prefs', {}) || {};
+/* El idioma del juego lo elige el jugador (se pregunta la primera vez); hasta entonces sigue al del sitio. */
+const S = { picked: !!toLang(prefs.lang), lang: toLang(prefs.lang) || initialLang(), mode: prefs.mode === 'practice' ? 'practice' : 'daily', hc: !!prefs.hc, cat: prefs.cat || '', diff: prefs.diff || 0, data: {}, game: null, entry: null, busy: false, loadToken: 0, timer: 0, toastTimer: 0 };
 const t = k => T[S.lang][k];
 const fmt = (k, o) => t(k).replace(/\{(\w+)\}/g, (_, x) => o[x]);
-const savePrefs = () => store.set('prefs', { mode: S.mode, hc: S.hc, cat: S.cat, diff: S.diff });
+const savePrefs = () => store.set('prefs', { mode: S.mode, hc: S.hc, cat: S.cat, diff: S.diff, ...(S.picked ? { lang: S.lang } : {}) });
 const today = () => E.dayNumber(new Date());
 
 /* ---------- datos ---------- */
@@ -94,7 +95,7 @@ async function onEnter() {
   const done = () => { if (token !== S.loadToken) return; S.busy = false; renderKeys(); renderHint(); if (S.game.status !== 'playing') showEnd(true); };
   if (reduced()) done(); else setTimeout(done, 180 * (S.game.len - 1) + 480);
 }
-function fetchWords(lang) { const p = fetch(new URL('./data/guesses-' + lang + '.txt?v=' + V, import.meta.url)).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(x => new Set(x.split(/\r?\n/).filter(Boolean))); p.catch(() => {}); return p; }
+function fetchWords(lang) { const p = fetch(new URL('./data/guesses-' + E.WORDS[lang] + '.txt?v=' + V, import.meta.url)).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(x => new Set(x.split(/\r?\n/).filter(Boolean))); p.catch(() => {}); return p; }
 function reject(key) {
   toast(t(key), true);
   const row = $('gw-board').children[S.game.guesses.length];
@@ -115,6 +116,8 @@ function applyLang() {
   document.querySelectorAll('[data-gw]').forEach(n => { const v = t(n.getAttribute('data-gw')); if (typeof v === 'string') n.textContent = v; });
   document.querySelectorAll('[data-gw-aria]').forEach(n => n.setAttribute('aria-label', t(n.getAttribute('data-gw-aria'))));
   document.querySelectorAll('[data-gw-title]').forEach(n => n.setAttribute('title', t(n.getAttribute('data-gw-title'))));
+  $('gw-b-lang').textContent = S.lang.toUpperCase();
+  document.querySelectorAll('#gw-langs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === S.lang)));
 }
 function renderAll() {
   root.classList.toggle('gw-hc', S.hc); $('gw-b-hc').setAttribute('aria-pressed', String(S.hc));
@@ -223,6 +226,7 @@ function buildFilters() {
 }
 
 /* ---------- eventos ---------- */
+function setLang(l) { const same = l === S.lang; S.picked = true; S.lang = l; savePrefs(); if (!same) { applyLang(); start(); } }
 function setMode(m) { if (m === S.mode) return; S.mode = m; savePrefs(); start(); }
 $('gw-modes').addEventListener('click', e => { const b = e.target.closest('button[data-mode]'); if (b) setMode(b.dataset.mode); });
 $('gw-kb').addEventListener('click', e => { const k = e.target.closest('.gw-key'); if (!k) return; const v = k.dataset.k; if (v === 'enter') onEnter(); else if (v === 'back') onBack(); else onLetter(v); });
@@ -232,9 +236,12 @@ $('gw-b-hc').addEventListener('click', () => { S.hc = !S.hc; savePrefs(); root.c
    Con teclado (e.detail === 0) el foco se respeta. */
 const byPointer = e => e.detail > 0;
 const drop = () => { const a = document.activeElement; if (a && a !== document.body && root.contains(a)) a.blur(); };
-root.addEventListener('click', e => { if (byPointer(e) && e.target.closest('#gw-kb button, #gw-modes button, #gw-b-hc, #gw-b-hint')) drop(); });
+root.addEventListener('click', e => { if (byPointer(e) && e.target.closest('#gw-kb button, #gw-modes button, #gw-b-hint')) drop(); });
 const open = (id, e) => { const d = $(id); d.dataset.ptr = byPointer(e) ? '1' : ''; if (!d.open) d.showModal(); };
 $('gw-b-help').addEventListener('click', e => open('gw-d-help', e));
+$('gw-b-lang').addEventListener('click', e => open('gw-d-lang', e));
+$('gw-langs').addEventListener('click', e => { const b = e.target.closest('button[data-lang]'); if (!b || !toLang(b.dataset.lang)) return; setLang(b.dataset.lang); $('gw-d-lang').close(); });
+$('gw-d-lang').addEventListener('close', () => { if (!S.picked) { S.picked = true; savePrefs(); } });   // cerrar sin elegir = quedarse con el idioma actual
 $('gw-b-stats').addEventListener('click', e => { renderStats(); open('gw-d-stats', e); });
 document.querySelectorAll('.gw-dialog').forEach(d => { d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); }); d.addEventListener('close', () => { if (d.dataset.ptr) setTimeout(drop, 0); }); });
 let selPtr = false;
@@ -247,14 +254,18 @@ $('gw-end').addEventListener('click', e => {
 });
 root.addEventListener('click', e => { const a = e.target.closest('a[data-ev]'); if (a) track(a.dataset.ev, { link: a.dataset.key || a.getAttribute('href') }); });
 document.addEventListener('keydown', e => {
-  if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing || document.querySelector('dialog[open]')) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]')) return;
   const tg = e.target, tag = tg && tg.tagName;
   if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (tg && tg.isContentEditable)) return;
   if (e.key === 'Enter') { if (tag === 'BUTTON' || tag === 'A' || tag === 'SUMMARY') return; e.preventDefault(); return onEnter(); }
   if (e.key === 'Backspace') { e.preventDefault(); return onBack(); }
-  if (e.key.length === 1) { const ch = E.normalize(e.key, S.lang); if (E.isLetter(ch, S.lang)) onLetter(ch); }
+  let ch = e.key.length === 1 ? E.normalize(e.key, S.lang) : '';
+  // con un teclado coreano (u otro no latino) la tecla llega como otro carácter: se usa su posición física
+  if (!E.isLetter(ch, S.lang) && /^Key[A-Z]$/.test(e.code || '')) ch = e.code.slice(3);
+  if (E.isLetter(ch, S.lang)) onLetter(ch);
 });
-document.addEventListener('i18n:applied', e => { const l = toLang(e.detail && e.detail.lang); if (l && l !== S.lang) { S.lang = l; applyLang(); start(); } });
+document.addEventListener('i18n:applied', e => { const l = toLang(e.detail && e.detail.lang); if (!S.picked && l && l !== S.lang) { S.lang = l; applyLang(); start(); } });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.mode === 'daily' && S.game && S.game.day !== today() && (S.game.status !== 'playing' || !S.game.guesses.length)) start(); });
 
 applyLang(); start({ first: true }); track('geneword_page_view');
+if (!S.picked) { const d = $('gw-d-lang'); d.dataset.ptr = '1'; try { d.showModal(); } catch (e) {} }

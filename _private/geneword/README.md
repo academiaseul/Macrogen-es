@@ -26,7 +26,7 @@ Juego de palabras científico: una palabra de cinco letras, seis intentos, reto 
 
 ```
 node _private/geneword/build-data.mjs     # tras editar el vocabulario
-node --test _private/geneword/tests/      # 24 pruebas
+node --test _private/geneword/tests/      # 30 pruebas
 ```
 
 Vista previa local: configuración `geneword-beta` en `.claude/launch.json` (puerto 8127) → `http://localhost:8127/recursos/geneword`. Para probar otro idioma: `?lang=en` o `?lang=pt`.
@@ -37,7 +37,7 @@ Al cambiar `geneword.css`, `app.js`, `engine.js`, `strings.js` o los datos, subi
 
 - Cinco letras, seis intentos. Verde = letra en su sitio; amarillo = está en otra posición; gris = no está. Las letras repetidas se resuelven en dos pasadas (primero las exactas, luego las desplazadas, sin contar una letra más veces de las que aparece).
 - Un intento que no está en la lista de palabras admitidas no gasta fila.
-- Cada estado lleva además una marca (✓ exacta, ○ desplazada), y hay un modo de alto contraste (naranja y azul).
+- Cada estado lleva además una marca (✓ exacta, ○ desplazada), y hay un modo de alto contraste (naranja y azul; se activa desde «Cómo jugar»).
 - **Reto diario:** cambia a medianoche de la hora local del jugador. El número de reto son los días desde `EPOCH` (`engine.js`, hoy `2026-12-21`, inicio de la beta; se puede mover antes del lanzamiento público, después ya no). La palabra del día es `daily[(n − 1) mod total]` del archivo de respuestas de ese idioma, así que todas las personas ven la misma palabra en la misma fecha e idioma. Cada idioma tiene su propio orden, y los primeros 60 días no coinciden entre idiomas.
 - El orden `daily` **sólo crece por el final**: `build-data.mjs` conserva el orden ya generado y añade las palabras nuevas al final. Si se retira una palabra, los retos posteriores se desplazan un día; mejor no retirar después del lanzamiento. Con unas 90 palabras por idioma el ciclo se repite cada tres meses: hay que ampliar el vocabulario antes.
 - **Práctica:** palabra al azar con filtros de categoría y dificultad; evita las últimas jugadas (60 % del total) y la palabra del reto de hoy. No cuenta para la racha.
@@ -52,7 +52,11 @@ Al cambiar `geneword.css`, `app.js`, `engine.js`, `strings.js` o los datos, subi
 | Inglés | A–Z. Ortografía estadounidense (TITER, TUMOR). |
 | Portugués | Portugués europeo. Sin acentos ni til; **Ç → C**. CODÃO se escribe CODAO. |
 
-La pantalla final muestra la palabra con su ortografía completa. Coreano: el sitio tiene KO, pero el juego usa inglés.
+La pantalla final muestra la palabra con su ortografía completa.
+
+**Coreano:** se adivina el término científico **en inglés** (mismas 91 palabras y mismo orden diario que la versión inglesa, teclado QWERTY) y la interfaz, las pistas y las fichas están en coreano (`sources/vocab-ko.json`, traducidas y revisadas por IA en dos pasadas; pendientes de revisión humana). Con un teclado físico en modo hangul las teclas se leen por su posición. Un juego con palabras en hangul sería otro desarrollo.
+
+**Idioma del juego:** lo elige el jugador. En la primera visita se pregunta (diálogo con los cuatro idiomas) y queda guardado en `gw1_prefs.lang`; el botón con el código de idioma (ES/EN/PT/KO) lo cambia. Hasta que elige, el juego sigue el idioma del sitio; después ya no.
 
 ## Vocabulario
 
@@ -117,4 +121,4 @@ El aviso promocional de WPS del sitio se oculta en esta página porque tapa el t
 
 ## Fuera de esta beta
 
-Modo investigador (6–8 letras), página de glosario, recompensas, tabla de clasificación, vocabulario coreano.
+Modo investigador (6–8 letras), página de glosario, recompensas, tabla de clasificación, palabras en hangul.

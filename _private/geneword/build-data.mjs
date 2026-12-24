@@ -43,10 +43,24 @@ const norm = (lang, i) => built[lang].daily[i] && built[lang].daily[i].slice(3);
 for (const lang of LANGS.slice(1)) { if (!built[lang].isNew) continue; const d = built[lang].daily;
   for (let pass = 0; pass < 3; pass++) for (let i = 0; i < d.length; i++) { const clash = LANGS.some(o => o !== lang && LANGS.indexOf(o) < LANGS.indexOf(lang) && norm(o, i) === d[i].slice(3)); if (clash) { const j = (i + 1) % d.length; [d[i], d[j]] = [d[j], d[i]]; } } }
 
+// Coreano: mismas respuestas y mismo orden diario que el inglés; las fichas, en coreano (sources/vocab-ko.json).
+// No tiene lista de intentos propia: usa la inglesa (engine.js → WORDS).
+{
+  const ko = JSON.parse(fs.readFileSync(new URL('vocab-ko.json', SRC), 'utf8')), byN = new Map(ko.map(e => [e.norm, e])), entries = [];
+  for (const en of built.en.entries) {
+    const k = byN.get(en.n), bad = m => errors.push(`ko ${en.a}: ${m}`);
+    if (!k) { bad('falta la ficha en coreano'); continue; }
+    for (const f of ['definition', 'context', 'hint', 'related']) if (!k[f] || !String(k[f]).trim()) bad('falta ' + f);
+    if (String(k.hint).toUpperCase().includes(en.n)) bad('la pista contiene la respuesta');
+    entries.push({ id: 'ko-' + en.n.toLowerCase(), a: en.a, n: en.n, c: en.c, d: en.d, def: k.definition, ctx: k.context, hint: k.hint, rel: k.related, svc: en.svc });
+  }
+  for (const e of ko) if (!built.en.entries.some(x => x.n === e.norm)) errors.push(`ko ${e.norm}: no existe en inglés`);
+  built.ko = { entries, daily: built.en.daily.map(id => 'ko-' + id.slice(3)), fresh: [], guesses: null };
+}
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 fs.mkdirSync(OUT, { recursive: true });
-for (const lang of LANGS) { const b = built[lang];
+for (const lang of [...LANGS, 'ko']) { const b = built[lang];
   fs.writeFileSync(new URL(`answers-${lang}.json`, OUT), JSON.stringify({ v: 1, lang, len: LEN, entries: b.entries, daily: b.daily }) + '\n');
-  fs.writeFileSync(new URL(`guesses-${lang}.txt`, OUT), b.guesses.join('\n') + '\n');
-  console.log(lang, b.entries.length, 'respuestas ·', b.guesses.length, 'palabras admitidas ·', b.fresh.length, 'nuevas en el orden diario');
+  if (b.guesses) fs.writeFileSync(new URL(`guesses-${lang}.txt`, OUT), b.guesses.join('\n') + '\n');
+  console.log(lang, b.entries.length, 'respuestas ·', b.guesses ? b.guesses.length : 'lista inglesa de', 'palabras admitidas ·', b.fresh.length, 'nuevas en el orden diario');
 }
