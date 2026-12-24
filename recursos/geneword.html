@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <meta name="theme-color" content="#001E62">
 <link rel="stylesheet" href="../assets/css/main.css?v=20261212b">
-<link rel="stylesheet" href="../assets/geneword/geneword.css?v=20261223c">
+<link rel="stylesheet" href="../assets/geneword/geneword.css?v=20261224a">
 
 <link rel="canonical" href="https://macrogen-es.com/recursos/geneword">
 <meta name="robots" content="noindex, nofollow"><!-- beta: cambiar a "index, follow, max-image-preview:large" al publicar -->
@@ -41,7 +41,7 @@
   "applicationCategory": "GameApplication",
   "genre": "Educational",
   "operatingSystem": "Web",
-  "inLanguage": ["es", "en", "pt"],
+  "inLanguage": ["es", "en", "pt", "ko"],
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
   "publisher": {
@@ -147,9 +147,9 @@
         <button type="button" data-mode="practice" aria-pressed="false" data-gw="practice">Práctica</button>
       </div>
       <div class="gw-tools">
+        <button type="button" class="gw-icon gw-lang-btn" id="gw-b-lang" aria-haspopup="dialog" data-gw-aria="langBtn" aria-label="Idioma del juego">ES</button>
         <button type="button" class="gw-icon" id="gw-b-help" aria-haspopup="dialog" data-gw-aria="help" aria-label="Cómo jugar"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M7.8 7.9a2.3 2.3 0 1 1 3.3 2.1c-.7.4-1.1.9-1.1 1.6"/><path d="M10 14.3v.1"/></svg></button>
         <button type="button" class="gw-icon" id="gw-b-stats" aria-haspopup="dialog" data-gw-aria="stats" aria-label="Estadísticas"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16.5V10M10 16.5V3.5M16 16.5V7"/></svg></button>
-        <button type="button" class="gw-icon" id="gw-b-hc" aria-pressed="false" data-gw-aria="hc" data-gw-title="hcHelp" aria-label="Alto contraste"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 2.5v15M10 6h5.6M10 10h7.5M10 14h5.6"/></svg></button>
       </div>
     </div>
     <div class="gw-meta-row"><p class="gw-meta" id="gw-meta"></p><button type="button" class="gw-hint-btn" id="gw-b-hint" data-gw="hintBtn">Ver pista</button></div>
@@ -207,6 +207,18 @@
       <div><span class="gw-tile" data-s="absent" aria-hidden="true">R</span><span data-gw="hx3"></span></div>
     </div>
     <p data-gw="h3"></p><p data-gw="h4"></p><p data-gw="h5"></p>
+    <button type="button" class="gw-hc-row" id="gw-b-hc" aria-pressed="false"><b data-gw="hc">Alto contraste</b><span data-gw="hcHelp">Cambia verde y amarillo por naranja y azul.</span></button>
+  </div></dialog>
+
+  <dialog class="gw-dialog" id="gw-d-lang" aria-labelledby="gw-d-lang-t"><div class="gw-dialog-in">
+    <header><h2 id="gw-d-lang-t" data-gw="langT">¿En qué idioma quieres jugar?</h2><button type="button" class="gw-x" data-close data-gw-aria="close" aria-label="Cerrar">×</button></header>
+    <p data-gw="langP">Cada idioma tiene sus propias palabras. Puedes cambiarlo cuando quieras.</p>
+    <div class="gw-langs" id="gw-langs">
+      <button type="button" data-lang="es" lang="es"><b>Español</b><span>Palabras en español</span></button>
+      <button type="button" data-lang="en" lang="en"><b>English</b><span>Words in English</span></button>
+      <button type="button" data-lang="pt" lang="pt"><b>Português</b><span>Palavras em português</span></button>
+      <button type="button" data-lang="ko" lang="ko"><b>한국어</b><span>영어 용어 · 한국어 설명</span></button>
+    </div>
   </div></dialog>
 
   <dialog class="gw-dialog" id="gw-d-stats" aria-labelledby="gw-d-stats-t"><div class="gw-dialog-in">
@@ -277,6 +289,6 @@
 
   <script src="../assets/js/main.js?v=20261211d"></script>
   <script src="../assets/js/i18n.js?v=20261025"></script>
-  <script type="module" src="../assets/geneword/app.js?v=20261223c"></script>
+  <script type="module" src="../assets/geneword/app.js?v=20261224a"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
-/* Macrogen GeneWord · textos de la interfaz (es, en, pt) y enlaces a servicios y recursos.
-   El coreano del sitio usa la versión en inglés: no hay vocabulario coreano. */
+/* Macrogen GeneWord · textos de la interfaz (es, en, pt, ko) y enlaces a servicios y recursos.
+   En coreano se adivina el término en inglés; la interfaz y las fichas están en coreano. */
 
 export const T = {
   es: {
@@ -23,9 +23,10 @@ export const T = {
     q1: '¿Qué es GeneWord?', a1: 'Un juego de palabras científico de Macrogen. Cada partida esconde un término de genética, biología molecular o laboratorio, y al terminar muestra su definición y su contexto.',
     q2: '¿Es gratis? ¿Hay que registrarse?', a2: 'Es gratis y no pide registro. Tus estadísticas se guardan solo en tu navegador y puedes borrarlas cuando quieras.',
     q3: '¿Cuándo cambia el reto diario?', a3: 'A medianoche, hora local. Todas las personas ven la misma palabra en la misma fecha y en el mismo idioma.',
-    q4: '¿En qué idiomas se puede jugar?', a4: 'En español, inglés y portugués. Cada idioma tiene su propio vocabulario; no son traducciones.',
+    q4: '¿En qué idiomas se puede jugar?', a4: 'En español, inglés, portugués y coreano. Cada idioma tiene su propio vocabulario; en la versión coreana se adivina el término en inglés y la explicación está en coreano.',
     q5: '¿Quién revisa las palabras?', a5: 'El vocabulario está en fase beta: las definiciones son provisionales y están pendientes de la revisión del equipo científico. Si ves un error, escríbenos.',
-    endT: '¿Trabajas con ADN o ARN?', endP: 'Macrogen secuencia y sintetiza para laboratorios de España, Portugal, Chile y Perú.', endA: 'Ver servicios', endB: 'Primer Designer'
+    endT: '¿Trabajas con ADN o ARN?', endP: 'Macrogen secuencia y sintetiza para laboratorios de España, Portugal, Chile y Perú.', endA: 'Ver servicios', endB: 'Primer Designer',
+    langBtn: 'Idioma del juego', langT: '¿En qué idioma quieres jugar?', langP: 'Cada idioma tiene sus propias palabras. Puedes cambiarlo cuando quieras.'
   },
   en: {
     crumb1: 'Resources', eyebrow: 'Science game · free, no sign-up', heroA: 'GeneWord:', heroB: 'decode the language of life.',
@@ -48,9 +49,10 @@ export const T = {
     q1: 'What is GeneWord?', a1: 'A scientific word game from Macrogen. Each round hides a term from genetics, molecular biology or the lab, and shows its definition and context at the end.',
     q2: 'Is it free? Do I need an account?', a2: 'It is free and needs no account. Your statistics are stored only in your browser and you can reset them at any time.',
     q3: 'When does the daily challenge change?', a3: 'At midnight, local time. Everyone sees the same word on the same date in the same language.',
-    q4: 'Which languages can I play in?', a4: 'Spanish, English and Portuguese. Each language has its own vocabulary; they are not translations.',
+    q4: 'Which languages can I play in?', a4: 'Spanish, English, Portuguese and Korean. Each language has its own vocabulary; in the Korean version you guess the English term and the explanation is in Korean.',
     q5: 'Who reviews the words?', a5: 'The vocabulary is in beta: the definitions are provisional and awaiting review by the scientific team. If you spot an error, please write to us.',
-    endT: 'Working with DNA or RNA?', endP: 'Macrogen sequences and synthesises for laboratories in Spain, Portugal, Chile and Peru.', endA: 'See services', endB: 'Primer Designer'
+    endT: 'Working with DNA or RNA?', endP: 'Macrogen sequences and synthesises for laboratories in Spain, Portugal, Chile and Peru.', endA: 'See services', endB: 'Primer Designer',
+    langBtn: 'Game language', langT: 'Which language do you want to play in?', langP: 'Each language has its own words. You can change it at any time.'
   },
   pt: {
     crumb1: 'Recursos', eyebrow: 'Jogo científico · grátis, sem registo', heroA: 'GeneWord:', heroB: 'decifre a linguagem da vida.',
@@ -73,55 +75,82 @@ export const T = {
     q1: 'O que é o GeneWord?', a1: 'Um jogo de palavras científico da Macrogen. Cada jogo esconde um termo de genética, biologia molecular ou laboratório e, no final, mostra a sua definição e o seu contexto.',
     q2: 'É grátis? É preciso registo?', a2: 'É grátis e não pede registo. As suas estatísticas ficam guardadas apenas no seu navegador e pode apagá-las quando quiser.',
     q3: 'Quando muda o desafio diário?', a3: 'À meia-noite, hora local. Todas as pessoas veem a mesma palavra na mesma data e na mesma língua.',
-    q4: 'Em que línguas se pode jogar?', a4: 'Em espanhol, inglês e português. Cada língua tem o seu próprio vocabulário; não são traduções.',
+    q4: 'Em que línguas se pode jogar?', a4: 'Em espanhol, inglês, português e coreano. Cada língua tem o seu próprio vocabulário; na versão coreana adivinha-se o termo em inglês e a explicação está em coreano.',
     q5: 'Quem revê as palavras?', a5: 'O vocabulário está em fase beta: as definições são provisórias e aguardam a revisão da equipa científica. Se encontrar um erro, escreva-nos.',
-    endT: 'Trabalha com ADN ou ARN?', endP: 'A Macrogen sequencia e sintetiza para laboratórios de Espanha, Portugal, Chile e Peru.', endA: 'Ver serviços', endB: 'Primer Designer'
+    endT: 'Trabalha com ADN ou ARN?', endP: 'A Macrogen sequencia e sintetiza para laboratórios de Espanha, Portugal, Chile e Peru.', endA: 'Ver serviços', endB: 'Primer Designer',
+    langBtn: 'Língua do jogo', langT: 'Em que língua quer jogar?', langP: 'Cada língua tem as suas próprias palavras. Pode mudar quando quiser.'
+  },
+  ko: {
+    crumb1: '자료실', eyebrow: '과학 단어 게임 · 무료, 가입 불필요', heroA: 'GeneWord:', heroB: '생명의 언어를 해독하세요.',
+    lead: '다섯 글자 영어 과학 용어를 여섯 번 안에 맞혀 보세요. 매일 새로운 문제와 무제한 연습, 게임이 끝나면 용어 설명을 한국어로 보여 드립니다.',
+    beta: '베타', daily: '오늘의 문제', practice: '연습', help: '게임 방법', stats: '통계', settings: '설정',
+    challenge: '{n}번째 문제', practiceTag: '연습', cat: '분야', diff: '난이도', d1: '쉬움', d2: '보통', d3: '어려움', anyCat: '모든 분야', anyDiff: '모든 난이도',
+    hintBtn: '힌트 보기', hintLabel: '힌트', board: '게임판', row: '{n}번째 시도', empty: '비어 있음', keyboard: '키보드', enter: '입력', del: '지우기',
+    correct: '정확한 위치', present: '다른 위치에 있음', absent: '없음',
+    eShort: '글자가 부족합니다', eUnknown: '단어 목록에 없습니다', loading: '불러오는 중…', loadErr: '게임을 불러오지 못했습니다. 페이지를 새로 고쳐 주세요.',
+    rowSaid: '6번 중 {n}번째 시도: {r}', won: ['천재적이에요!', '훌륭해요!', '아주 좋아요!', '잘했어요!', '성공!', '아슬아슬했어요!'], lost: '아쉽네요', wonSub: '6번 중 {n}번 만에 성공', lostSub: '정답은:',
+    context: '활용 예', related: '관련 개념', explore: '더 알아보기', resource: '읽을거리', service: '관련 서비스',
+    share: '결과 공유', copied: '결과를 복사했습니다', copyFail: '복사하지 못했습니다', again: '한 판 더', toPractice: '연습 계속하기', next: '다음 문제까지', hintUsed: '힌트 사용',
+    tagline: '생명의 언어를 해독하세요.', shareTitle: 'Macrogen GeneWord',
+    sPlayed: '플레이', sWin: '승률 %', sStreak: '현재 연속', sBest: '최고 연속', sAvg: '평균 시도', sHints: '힌트 사용', sDist: '시도 횟수 분포', sCats: '도전한 분야', sNone: '아직 플레이 기록이 없습니다.', reset: '통계 지우기', resetSure: '지우려면 한 번 더 누르세요', resetDone: '통계를 지웠습니다', sNote: '이 브라우저에만 저장됩니다. 연속 기록은 오늘의 문제만 집계합니다.',
+    hc: '고대비 모드', hcHelp: '초록과 노랑을 주황과 파랑으로 바꿉니다.', close: '닫기',
+    h1: '다섯 글자 단어를 입력하고 입력 키를 누르세요. 기회는 여섯 번입니다.', h2: '시도할 때마다 글자 색으로 정답에 얼마나 가까운지 알려 드립니다:',
+    hx1: '초록: 글자가 단어에 있고 위치도 맞습니다.', hx2: '노랑: 글자가 단어에 있지만 위치가 다릅니다.', hx3: '회색: 글자가 단어에 없습니다.', colT: '색의 의미',
+    h3: '정답은 영어 과학 용어이며 A–Z 영문자만 사용합니다.', h4: '글자를 확인하기 위해 일반 영어 단어도 입력할 수 있지만, 정답은 항상 과학 용어입니다.', h5: '오늘의 문제는 현지 시간 자정에 바뀝니다. 연습은 횟수 제한이 없습니다.',
+    howT: '게임 방법', faqT: '자주 묻는 질문',
+    q1: 'GeneWord란 무엇인가요?', a1: 'Macrogen이 만든 과학 단어 게임입니다. 매 게임마다 유전학, 분자생물학, 실험실 용어가 하나씩 숨어 있으며, 끝나면 그 정의와 활용 예를 보여 드립니다.',
+    q2: '무료인가요? 가입해야 하나요?', a2: '무료이며 가입할 필요가 없습니다. 통계는 사용 중인 브라우저에만 저장되며 언제든지 지울 수 있습니다.',
+    q3: '오늘의 문제는 언제 바뀌나요?', a3: '현지 시간 자정에 바뀝니다. 같은 날짜, 같은 언어라면 모두 같은 단어를 풉니다.',
+    q4: '어떤 언어로 할 수 있나요?', a4: '스페인어, 영어, 포르투갈어, 한국어로 할 수 있습니다. 한국어 버전은 영어 과학 용어를 맞히고 설명은 한국어로 제공합니다.',
+    q5: '단어는 누가 검토하나요?', a5: '어휘는 베타 단계입니다. 정의는 잠정적이며 과학팀의 검토를 기다리고 있습니다. 오류를 발견하시면 알려 주세요.',
+    endT: 'DNA나 RNA를 다루시나요?', endP: 'Macrogen은 스페인, 포르투갈, 칠레, 페루의 연구실을 위해 시퀀싱과 합성 서비스를 제공합니다.', endA: '서비스 보기', endB: 'Primer Designer',
+    langBtn: '게임 언어', langT: '어떤 언어로 플레이하시겠어요?', langP: '언어마다 단어가 다릅니다. 언제든지 바꿀 수 있습니다.'
   }
 };
 
 export const CATS = {
-  'genetics': ['Genética', 'Genetics', 'Genética'], 'genomics': ['Genómica', 'Genomics', 'Genómica'], 'molecular-biology': ['Biología molecular', 'Molecular biology', 'Biologia molecular'],
-  'dna-rna': ['ADN y ARN', 'DNA and RNA', 'ADN e ARN'], 'cell-biology': ['Biología celular', 'Cell biology', 'Biologia celular'], 'microbiology': ['Microbiología', 'Microbiology', 'Microbiologia'],
-  'biotechnology': ['Biotecnología', 'Biotechnology', 'Biotecnologia'], 'bioinformatics': ['Bioinformática', 'Bioinformatics', 'Bioinformática'], 'proteomics': ['Proteómica', 'Proteomics', 'Proteómica'],
-  'sequencing': ['Secuenciación', 'Sequencing', 'Sequenciação'], 'lab-techniques': ['Técnicas de laboratorio', 'Lab techniques', 'Técnicas de laboratório'], 'oligo-synthesis': ['Síntesis de oligos', 'Oligo synthesis', 'Síntese de oligos'],
-  'evolution': ['Evolución', 'Evolution', 'Evolução'], 'diagnostics': ['Diagnóstico molecular', 'Molecular diagnostics', 'Diagnóstico molecular']
+  'genetics': ['Genética', 'Genetics', 'Genética', '유전학'], 'genomics': ['Genómica', 'Genomics', 'Genómica', '유전체학'], 'molecular-biology': ['Biología molecular', 'Molecular biology', 'Biologia molecular', '분자생물학'],
+  'dna-rna': ['ADN y ARN', 'DNA and RNA', 'ADN e ARN', 'DNA와 RNA'], 'cell-biology': ['Biología celular', 'Cell biology', 'Biologia celular', '세포생물학'], 'microbiology': ['Microbiología', 'Microbiology', 'Microbiologia', '미생물학'],
+  'biotechnology': ['Biotecnología', 'Biotechnology', 'Biotecnologia', '생명공학'], 'bioinformatics': ['Bioinformática', 'Bioinformatics', 'Bioinformática', '생물정보학'], 'proteomics': ['Proteómica', 'Proteomics', 'Proteómica', '단백질체학'],
+  'sequencing': ['Secuenciación', 'Sequencing', 'Sequenciação', '시퀀싱'], 'lab-techniques': ['Técnicas de laboratorio', 'Lab techniques', 'Técnicas de laboratório', '실험 기법'], 'oligo-synthesis': ['Síntesis de oligos', 'Oligo synthesis', 'Síntese de oligos', '올리고 합성'],
+  'evolution': ['Evolución', 'Evolution', 'Evolução', '진화'], 'diagnostics': ['Diagnóstico molecular', 'Molecular diagnostics', 'Diagnóstico molecular', '분자진단']
 };
-const IDX = { es: 0, en: 1, pt: 2 };
-export const catLabel = (c, lang) => (CATS[c] || [c, c, c])[IDX[lang]];
+const IDX = { es: 0, en: 1, pt: 2, ko: 3 };
+export const catLabel = (c, lang) => (CATS[c] || [c, c, c, c])[IDX[lang]];
 
 /* Servicios y herramientas: sólo páginas que existen en macrogen-es.com. [ruta, es, en, pt] */
 export const SERVICES = {
-  'sanger': ['servicios/secuenciacion-sanger', 'Secuenciación Sanger', 'Sanger sequencing', 'Sequenciação Sanger'],
-  'wps': ['servicios/secuenciacion-plasmido-completo', 'Secuenciación completa de plásmidos (WPS)', 'Whole plasmid sequencing (WPS)', 'Sequenciação completa de plasmídeos (WPS)'],
-  'wgs': ['servicios/wgs-genoma-completo', 'Genoma completo (WGS)', 'Whole genome sequencing (WGS)', 'Genoma completo (WGS)'],
-  'wes': ['servicios/wes-exoma', 'Exoma completo (WES)', 'Whole exome sequencing (WES)', 'Exoma completo (WES)'],
-  'rnaseq': ['servicios/rna-seq-transcriptoma', 'RNA-Seq · transcriptoma', 'RNA-Seq · transcriptome', 'RNA-Seq · transcriptoma'],
-  'singlecell': ['servicios/single-cell', 'Single Cell', 'Single cell sequencing', 'Single Cell'],
-  'metagenomics': ['servicios/metagenomica-16s', 'Metagenómica', 'Metagenomics', 'Metagenómica'],
-  'epigenome': ['servicios/epigenoma', 'Epigenoma', 'Epigenome', 'Epigenoma'],
-  'fragments': ['servicios/analisis-de-fragmentos', 'Análisis de fragmentos', 'Fragment analysis', 'Análise de fragmentos'],
-  'identification': ['servicios/identificacion-bacteriana-16s', 'Identificación microbiana 16S/ITS', '16S/ITS microbial identification', 'Identificação microbiana 16S/ITS'],
-  'cellline': ['servicios/autenticacion-lineas-celulares-str', 'Autenticación de líneas celulares (STR)', 'Cell line authentication (STR)', 'Autenticação de linhas celulares (STR)'],
-  'microarrays': ['servicios/microarrays', 'Microarrays', 'Microarrays', 'Microarrays'],
-  'bioinformatics': ['servicios/bioinformatica', 'Bioinformática', 'Bioinformatics', 'Bioinformática'],
-  'oligos-dna': ['servicios/sintesis-oligos-adn', 'Síntesis de oligos de ADN', 'DNA oligo synthesis', 'Síntese de oligos de ADN'],
-  'oligos-rna': ['servicios/sintesis-oligos-arn', 'Síntesis de oligos de ARN', 'RNA oligo synthesis', 'Síntese de oligos de ARN'],
-  'peptides': ['servicios/sintesis-peptidos', 'Síntesis de péptidos', 'Peptide synthesis', 'Síntese de péptidos'],
-  'genesynthesis': ['servicios/sintesis-de-genes', 'Síntesis de genes', 'Gene synthesis', 'Síntese de genes'],
-  'primer-designer': ['recursos/primer-designer', 'Primer Designer', 'Primer Designer', 'Primer Designer'],
-  'read-calculator': ['recursos/calculadora-de-lecturas', 'Calculadora de lecturas', 'Read calculator', 'Calculadora de leituras']
+  'sanger': ['servicios/secuenciacion-sanger', 'Secuenciación Sanger', 'Sanger sequencing', 'Sequenciação Sanger', '생어 시퀀싱'],
+  'wps': ['servicios/secuenciacion-plasmido-completo', 'Secuenciación completa de plásmidos (WPS)', 'Whole plasmid sequencing (WPS)', 'Sequenciação completa de plasmídeos (WPS)', '전장 플라스미드 시퀀싱 (WPS)'],
+  'wgs': ['servicios/wgs-genoma-completo', 'Genoma completo (WGS)', 'Whole genome sequencing (WGS)', 'Genoma completo (WGS)', '전장 유전체 시퀀싱 (WGS)'],
+  'wes': ['servicios/wes-exoma', 'Exoma completo (WES)', 'Whole exome sequencing (WES)', 'Exoma completo (WES)', '전장 엑솜 시퀀싱 (WES)'],
+  'rnaseq': ['servicios/rna-seq-transcriptoma', 'RNA-Seq · transcriptoma', 'RNA-Seq · transcriptome', 'RNA-Seq · transcriptoma', 'RNA-Seq · 전사체'],
+  'singlecell': ['servicios/single-cell', 'Single Cell', 'Single cell sequencing', 'Single Cell', '단일세포 시퀀싱'],
+  'metagenomics': ['servicios/metagenomica-16s', 'Metagenómica', 'Metagenomics', 'Metagenómica', '메타게놈 분석'],
+  'epigenome': ['servicios/epigenoma', 'Epigenoma', 'Epigenome', 'Epigenoma', '후성유전체'],
+  'fragments': ['servicios/analisis-de-fragmentos', 'Análisis de fragmentos', 'Fragment analysis', 'Análise de fragmentos', '프래그먼트 분석'],
+  'identification': ['servicios/identificacion-bacteriana-16s', 'Identificación microbiana 16S/ITS', '16S/ITS microbial identification', 'Identificação microbiana 16S/ITS', '16S/ITS 미생물 동정'],
+  'cellline': ['servicios/autenticacion-lineas-celulares-str', 'Autenticación de líneas celulares (STR)', 'Cell line authentication (STR)', 'Autenticação de linhas celulares (STR)', '세포주 인증 (STR)'],
+  'microarrays': ['servicios/microarrays', 'Microarrays', 'Microarrays', 'Microarrays', '마이크로어레이'],
+  'bioinformatics': ['servicios/bioinformatica', 'Bioinformática', 'Bioinformatics', 'Bioinformática', '생물정보학'],
+  'oligos-dna': ['servicios/sintesis-oligos-adn', 'Síntesis de oligos de ADN', 'DNA oligo synthesis', 'Síntese de oligos de ADN', 'DNA 올리고 합성'],
+  'oligos-rna': ['servicios/sintesis-oligos-arn', 'Síntesis de oligos de ARN', 'RNA oligo synthesis', 'Síntese de oligos de ARN', 'RNA 올리고 합성'],
+  'peptides': ['servicios/sintesis-peptidos', 'Síntesis de péptidos', 'Peptide synthesis', 'Síntese de péptidos', '펩타이드 합성'],
+  'genesynthesis': ['servicios/sintesis-de-genes', 'Síntesis de genes', 'Gene synthesis', 'Síntese de genes', '유전자 합성'],
+  'primer-designer': ['recursos/primer-designer', 'Primer Designer', 'Primer Designer', 'Primer Designer', 'Primer Designer'],
+  'read-calculator': ['recursos/calculadora-de-lecturas', 'Calculadora de lecturas', 'Read calculator', 'Calculadora de leituras', '리드 계산기']
 };
 /* Lectura recomendada (el blog está en español). Primero por servicio, después por categoría. */
 const POSTS = {
-  ngs: ['blog/que-es-ngs', 'Qué es la secuenciación NGS', 'What NGS is (in Spanish)', 'O que é a NGS (em espanhol)'],
-  sanger: ['blog/que-es-secuenciacion-sanger', 'Qué es la secuenciación Sanger', 'What Sanger sequencing is (in Spanish)', 'O que é a sequenciação Sanger (em espanhol)'],
-  matrix: ['blog/wgs-wes-targeted-matriz', 'WGS, WES o panel: cómo elegir', 'WGS, WES or panel: how to choose (in Spanish)', 'WGS, WES ou painel: como escolher (em espanhol)'],
-  meta: ['blog/metagenomica-herramientas', 'Herramientas de metagenómica', 'Metagenomics tools (in Spanish)', 'Ferramentas de metagenómica (em espanhol)'],
-  id16s: ['blog/identificacion-microbiana-16s', 'Identificación microbiana por 16S', '16S microbial identification (in Spanish)', 'Identificação microbiana por 16S (em espanhol)'],
-  oligos: ['blog/dna-oligos-guia-tecnica', 'Guía técnica de oligos de ADN', 'DNA oligos technical guide (in Spanish)', 'Guia técnico de oligos de ADN (em espanhol)'],
-  cover: ['blog/cobertura-secuenciacion', 'Cobertura de secuenciación', 'Sequencing coverage (in Spanish)', 'Cobertura de sequenciação (em espanhol)'],
-  qc: ['blog/control-calidad-adn-arn-ngs', 'Control de calidad de ADN y ARN', 'DNA and RNA quality control (in Spanish)', 'Controlo de qualidade de ADN e ARN (em espanhol)'],
-  blog: ['blog', 'Blog técnico de Macrogen', 'Macrogen technical blog (in Spanish)', 'Blogue técnico da Macrogen (em espanhol)']
+  ngs: ['blog/que-es-ngs', 'Qué es la secuenciación NGS', 'What NGS is (in Spanish)', 'O que é a NGS (em espanhol)', 'NGS 시퀀싱이란 (스페인어)'],
+  sanger: ['blog/que-es-secuenciacion-sanger', 'Qué es la secuenciación Sanger', 'What Sanger sequencing is (in Spanish)', 'O que é a sequenciação Sanger (em espanhol)', '생어 시퀀싱이란 (스페인어)'],
+  matrix: ['blog/wgs-wes-targeted-matriz', 'WGS, WES o panel: cómo elegir', 'WGS, WES or panel: how to choose (in Spanish)', 'WGS, WES ou painel: como escolher (em espanhol)', 'WGS, WES, 패널: 선택 가이드 (스페인어)'],
+  meta: ['blog/metagenomica-herramientas', 'Herramientas de metagenómica', 'Metagenomics tools (in Spanish)', 'Ferramentas de metagenómica (em espanhol)', '메타게놈 분석 도구 (스페인어)'],
+  id16s: ['blog/identificacion-microbiana-16s', 'Identificación microbiana por 16S', '16S microbial identification (in Spanish)', 'Identificação microbiana por 16S (em espanhol)', '16S 미생물 동정 (스페인어)'],
+  oligos: ['blog/dna-oligos-guia-tecnica', 'Guía técnica de oligos de ADN', 'DNA oligos technical guide (in Spanish)', 'Guia técnico de oligos de ADN (em espanhol)', 'DNA 올리고 기술 가이드 (스페인어)'],
+  cover: ['blog/cobertura-secuenciacion', 'Cobertura de secuenciación', 'Sequencing coverage (in Spanish)', 'Cobertura de sequenciação (em espanhol)', '시퀀싱 커버리지 (스페인어)'],
+  qc: ['blog/control-calidad-adn-arn-ngs', 'Control de calidad de ADN y ARN', 'DNA and RNA quality control (in Spanish)', 'Controlo de qualidade de ADN e ARN (em espanhol)', 'DNA·RNA 품질 관리 (스페인어)'],
+  blog: ['blog', 'Blog técnico de Macrogen', 'Macrogen technical blog (in Spanish)', 'Blogue técnico da Macrogen (em espanhol)', 'Macrogen 기술 블로그 (스페인어)']
 };
 const BY_SVC = { sanger: 'sanger', wgs: 'matrix', wes: 'matrix', rnaseq: 'ngs', singlecell: 'ngs', epigenome: 'ngs', bioinformatics: 'ngs', metagenomics: 'meta', identification: 'id16s', 'oligos-dna': 'oligos', 'oligos-rna': 'oligos', 'primer-designer': 'oligos', 'read-calculator': 'cover' };
 const BY_CAT = { sequencing: 'ngs', genomics: 'ngs', 'dna-rna': 'sanger', 'lab-techniques': 'qc', microbiology: 'id16s', 'oligo-synthesis': 'oligos', bioinformatics: 'cover' };

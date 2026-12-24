@@ -3,12 +3,15 @@
 
 export const ROWS = 6;
 export const EPOCH = '2026-12-21';           // reto diario n.º 1 (inicio de la beta; se puede reiniciar antes del lanzamiento público)
-export const LANGS = ['es', 'en', 'pt'];
-export const LETTERS = { es: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ', en: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', pt: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' };
+export const LANGS = ['es', 'en', 'pt', 'ko'];
+// Coreano: se adivina el término científico en inglés; la interfaz y las fichas están en coreano.
+export const WORDS = { es: 'es', en: 'en', pt: 'pt', ko: 'en' };   // lista de intentos que usa cada idioma
+export const LETTERS = { es: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ', en: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', pt: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', ko: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' };
 export const KEYBOARD = {
   es: ['QWERTYUIOP', 'ASDFGHJKLÑ', 'ZXCVBNM'],
   en: ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'],
-  pt: ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM']
+  pt: ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'],
+  ko: ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM']
 };
 
 /* Normalización: mayúsculas y sin diacríticos. En español la Ñ es una letra propia;
