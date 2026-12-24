@@ -3,7 +3,7 @@
 import * as E from './engine.js';
 import { T, CATS, catLabel, serviceFor, resourceFor } from './strings.js';
 
-const V = '20261223b', PAGE_URL = 'https://macrogen-es.com/recursos/geneword';
+const V = '20261223c', PAGE_URL = 'https://macrogen-es.com/recursos/geneword';
 const $ = id => document.getElementById(id);
 const root = $('gw');
 const el = (tag, props = {}, kids = []) => { const n = document.createElement(tag); for (const k in props) { if (k === 'text') n.textContent = props[k]; else if (k === 'class') n.className = props[k]; else n.setAttribute(k, props[k]); } [].concat(kids).forEach(c => c && n.append(c)); return n; };

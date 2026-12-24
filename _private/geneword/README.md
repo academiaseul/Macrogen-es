@@ -35,7 +35,7 @@ Al cambiar `geneword.css`, `app.js`, `engine.js`, `strings.js` o los datos, subi
 
 ## Reglas del juego
 
-- Cinco letras, seis intentos. Verde = letra en su sitio; ámbar = está en otra posición; gris = no está. Las letras repetidas se resuelven en dos pasadas (primero las exactas, luego las desplazadas, sin contar una letra más veces de las que aparece).
+- Cinco letras, seis intentos. Verde = letra en su sitio; amarillo = está en otra posición; gris = no está. Las letras repetidas se resuelven en dos pasadas (primero las exactas, luego las desplazadas, sin contar una letra más veces de las que aparece).
 - Un intento que no está en la lista de palabras admitidas no gasta fila.
 - Cada estado lleva además una marca (✓ exacta, ○ desplazada), y hay un modo de alto contraste (naranja y azul).
 - **Reto diario:** cambia a medianoche de la hora local del jugador. El número de reto son los días desde `EPOCH` (`engine.js`, hoy `2026-12-21`, inicio de la beta; se puede mover antes del lanzamiento público, después ya no). La palabra del día es `daily[(n − 1) mod total]` del archivo de respuestas de ese idioma, así que todas las personas ven la misma palabra en la misma fecha e idioma. Cada idioma tiene su propio orden, y los primeros 60 días no coinciden entre idiomas.

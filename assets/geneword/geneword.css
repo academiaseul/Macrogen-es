@@ -154,3 +154,6 @@ html[data-theme="dark"] .gw-toast span { background: #E8EEF8; color: #0B1424; }
 .gw.gw-practice { --gw-chrome: 376px; }
 @media (max-height: 760px) { .gw.gw-practice { --gw-chrome: 350px; } }
 @media (max-width: 360px) { .gw-seg button { padding: 8px 8px; font-size: 12.5px; line-height: 1.15; } .gw-icon { width: 36px; } .gw-meta { font-size: 11px; gap: 2px 10px; } .gw-filters select { font-size: 13px; padding: 8px 6px; } }
+.gw-col-t { margin: 28px 0 12px; font-size: 1.05rem; }
+.gw-sec .gw-ex { color: var(--mc-body-ink); margin-bottom: 0; }
+/* En alto contraste los colores son otros: la leyenda muestra la ficha real junto al texto */
