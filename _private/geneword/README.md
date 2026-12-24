@@ -26,7 +26,7 @@ Juego de palabras científico: una palabra de cinco letras, seis intentos, reto 
 
 ```
 node _private/geneword/build-data.mjs     # tras editar el vocabulario
-node --test _private/geneword/tests/      # 30 pruebas
+node --test _private/geneword/tests/      # 40 pruebas (motor, datos y ranking)
 ```
 
 Vista previa local: configuración `geneword-beta` en `.claude/launch.json` (puerto 8127) → `http://localhost:8127/recursos/geneword`. Para probar otro idioma: `?lang=en` o `?lang=pt`.
@@ -86,6 +86,23 @@ Las listas españolas y portuguesas son obra derivada bajo licencias con copylef
 - Sin registro. Todo se guarda en `localStorage` con el prefijo `gw1_`: `stats`, `prefs`, `daily_{lang}`, `practice_{lang}`, `recent_{lang}`. «Borrar estadísticas» elimina `gw1_stats`.
 - Eventos GA4, **sólo si el visitante aceptó las cookies** (`mc_consent = granted`): `geneword_page_view`, `geneword_game_started`, `geneword_game_completed`, `geneword_game_won`, `geneword_hint_used`, `geneword_result_shared`, `geneword_resource_clicked`, `geneword_service_clicked`. Parámetros: modo, idioma, categoría, dificultad, número de intentos, si se usó pista. **Nunca** se envían las letras, la palabra ni datos personales.
 - No implementados en la beta: `geneword_reward_requested` y `geneword_quote_clicked` (no hay recompensas ni botón de cotización).
+
+## Ranking semanal (desde el 24-12-2026)
+
+Pedido por Jay: registrar a quien termina el reto, con su alias y puntos, y mostrar los ganadores de la semana. Es **solo reconocimiento**: las respuestas viajan en la página, así que cualquiera con conocimientos puede fabricar un resultado. No usar este ranking para premios, descuentos ni sorteos (para eso hace falta lo descrito en «Módulo de recompensas»).
+
+- **Qué cuenta:** solo el reto diario, un resultado por jugador y día (el primero, en cualquier idioma). La práctica no puntúa.
+- **Puntos:** 1 por terminar el reto; si se acierta, +6 al primer intento, +5 al segundo … +1 al sexto. La pista resta 1 (mínimo 1). Máximo 7 al día. En los empates va delante quien llegó antes a esos puntos.
+- **Semana:** de lunes a domingo, según la fecha del reto. La página muestra el top 10 de la semana y el podio (3) de la anterior.
+- **Código:** `api/geneword.js` (función de Vercel, sin dependencias: habla con Upstash Redis por REST). El cliente está en `app.js`, bloque «ranking semanal». El jugador puede cambiar el alias y salir del ranking (borra sus datos) desde la propia página.
+- **Base de datos:** Upstash Redis, plan gratuito, instalada desde el Marketplace de Vercel con el nombre `geneword-ranking`. Vercel inyecta `KV_REST_API_URL` y `KV_REST_API_TOKEN`; nunca se escriben en el repositorio. Sin esas variables la función responde 503 y la página dice que el ranking no está disponible (el juego sigue funcionando).
+- **Qué se guarda:** alias (2–20 caracteres), un identificador aleatorio creado en el navegador (`gw1_player` en localStorage), y los puntos de cada día de la semana. Nada de correo ni datos de cuenta. Todo caduca solo a los 120 días. Para frenar abusos hay un contador por hora ligado a un resumen (hash) de la IP, que caduca a la hora; la IP no se guarda. El identificador no se publica: el ranking lleva solo una etiqueta derivada (hash) para que la página marque «tú».
+- **Claves en Redis** (`<lunes>` = fecha del lunes, p. ej. `2026-12-21`): `gw:w:<lunes>` (ranking: total de puntos), `gw:g:<lunes>` (retos jugados), `gw:n:<lunes>` (alias), `gw:s:<lunes>:<id>` (puntos de cada día de ese jugador), `gw:rl:…` (freno, 1 hora).
+- **Quitar un alias o un resultado a mano:** en la consola de Upstash (Vercel → Storage → geneword-ranking → Open in Upstash → Data Browser), borrar al jugador de `gw:w:<lunes>`, `gw:g:<lunes>` y `gw:n:<lunes>`, y la clave `gw:s:<lunes>:<id>`. Para vaciar una semana, borrar las claves de ese lunes.
+- **Caché:** el ranking público se sirve desde la CDN durante 20 s; quien envía un resultado recibe el ranking actualizado en la misma respuesta.
+- **Analítica:** el alias y los intentos no se envían a GA4. Solo existe el evento `geneword_ranking_joined` (sin parámetros), con consentimiento.
+- **Probar en local:** `node _private/geneword/dev-server.mjs` → http://localhost:8129/recursos/geneword (ranking con una base simulada en memoria, `fake-redis.mjs`). `npx serve` no ejecuta la función.
+- **Revisión (24-12-2026):** revisión independiente del servidor, el cliente y los textos; corregido lo encontrado (guardado reparable si se corta, caché, alias con caracteres invisibles, plurales, salir del ranking, reintento).
 
 ## Módulo de recompensas: desactivado
 

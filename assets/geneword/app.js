@@ -3,7 +3,7 @@
 import * as E from './engine.js';
 import { T, CATS, catLabel, serviceFor, resourceFor } from './strings.js';
 
-const V = '20261224a', PAGE_URL = 'https://macrogen-es.com/recursos/geneword';
+const V = '20261224b', PAGE_URL = 'https://macrogen-es.com/recursos/geneword';
 const $ = id => document.getElementById(id);
 const root = $('gw');
 const el = (tag, props = {}, kids = []) => { const n = document.createElement(tag); for (const k in props) { if (k === 'text') n.textContent = props[k]; else if (k === 'class') n.className = props[k]; else n.setAttribute(k, props[k]); } [].concat(kids).forEach(c => c && n.append(c)); return n; };
@@ -40,13 +40,13 @@ function loadData(lang) {
 
 /* ---------- partida ---------- */
 const saveKey = () => S.mode + '_' + S.lang;
-const saveGame = () => store.set(saveKey(), { id: S.game.id, day: S.game.day, guesses: S.game.guesses, status: S.game.status, hint: S.game.hint, counted: !!S.game.counted });
+const saveGame = () => store.set(saveKey(), { id: S.game.id, day: S.game.day, guesses: S.game.guesses, status: S.game.status, hint: S.game.hint, counted: !!S.game.counted, sent: !!S.game.sent });
 function restore(entry, saved, day) {
   const g = E.newGame({ mode: S.mode, lang: S.lang, id: entry.id, norm: entry.n, day });
   if (!saved || saved.id !== entry.id || !Array.isArray(saved.guesses)) return g;
   const guesses = saved.guesses.filter(x => typeof x === 'string' && [...x].length === g.len).slice(0, E.ROWS);
   const status = guesses.includes(entry.n) ? 'won' : guesses.length >= E.ROWS ? 'lost' : 'playing';
-  return { ...g, guesses, status, hint: !!saved.hint, counted: !!saved.counted && status !== 'playing' };
+  return { ...g, guesses, status, hint: !!saved.hint, counted: !!saved.counted && status !== 'playing', sent: !!saved.sent && status !== 'playing' };
 }
 async function start({ fresh = false, first = false } = {}) {
   const token = ++S.loadToken, d = loadData(S.lang);
@@ -86,7 +86,7 @@ async function onEnter() {
   if (token !== S.loadToken) return;   // se cambió de modo o de idioma mientras cargaba
   const r = E.submit(S.game, S.entry.n, w => words.has(w));
   if (r.error) { S.busy = false; return reject(r.error === 'unknown' ? 'eUnknown' : 'eShort'); }
-  S.game = { ...r.game, counted: false }; saveGame(); toast('');
+  S.game = { ...r.game, counted: false, sent: false }; saveGame(); toast(''); R.msg = ''; R.err = false;
   if (S.game.guesses.length === 1) track('geneword_game_started', { category: S.entry.c, difficulty: S.entry.d });
   record();
   const i = S.game.guesses.length - 1, res = E.evaluate(S.game.guesses[i], S.entry.n);
@@ -117,6 +117,7 @@ function applyLang() {
   document.querySelectorAll('[data-gw-aria]').forEach(n => n.setAttribute('aria-label', t(n.getAttribute('data-gw-aria'))));
   document.querySelectorAll('[data-gw-title]').forEach(n => n.setAttribute('title', t(n.getAttribute('data-gw-title'))));
   $('gw-b-lang').textContent = S.lang.toUpperCase();
+  renderRank();
   document.querySelectorAll('#gw-langs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === S.lang)));
 }
 function renderAll() {
@@ -182,7 +183,9 @@ function showEnd(fresh) {
     const clock = el('b'), tick = () => { if (today() !== g.day) { clearInterval(S.timer); return start(); } const s = Math.floor(E.msToNextDay(new Date()) / 1000), p = n => String(n).padStart(2, '0'); clock.textContent = p(Math.floor(s / 3600)) + ':' + p(Math.floor(s / 60) % 60) + ':' + p(s % 60); };
     actions.append(el('span', { class: 'gw-next' }, [t('next') + ' ', clock])); clearInterval(S.timer); tick(); S.timer = setInterval(tick, 1000);
   }
+  if (S.mode === 'daily') { if (g.sent) { R.msg = ''; R.err = false; } box.append(el('div', { class: 'gw-join-box', id: 'gw-join' })); }
   box.append(actions); box.hidden = false; renderHint();
+  if (S.mode === 'daily') { paintJoin(); sendScore(); }
   if (fresh) { say((won ? t('won')[g.guesses.length - 1] : t('lost') + '. ' + t('lostSub')) + ' ' + e.a + '. ' + e.def); box.focus({ preventScroll: true }); box.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' }); }
 }
 
@@ -198,6 +201,118 @@ async function share() {
   if (!ok && !box) { box = el('textarea', { id: 'gw-share-text', class: 'gw-share-text', readonly: '', rows: '9', 'aria-label': t('share') }); $('gw-end').append(box); }
   if (!ok) { box.value = text; box.focus(); box.select(); }
 }
+
+/* ---------- ranking semanal (api/geneword.js) ----------
+   Sólo el reto diario. Se envía un alias y un identificador aleatorio de este navegador; nunca correo ni datos personales. */
+const API = '/api/geneword';
+const getPlayer = () => { const p = store.get('player', null); return p && typeof p.pid === 'string' && /^[a-z0-9]{16,40}$/.test(p.pid) && typeof p.name === 'string' ? p : null; };
+const newPid = () => { const a = new Uint8Array(12); crypto.getRandomValues(a); return [...a].map(x => x.toString(36).padStart(2, '0')).join(''); };
+/* Misma limpieza que el servidor: se quitan los caracteres no admitidos en lugar de rechazar el alias */
+const goodName = raw => { const s = String(raw).normalize('NFC').replace(/[\p{C}\p{Zl}\p{Zp}<>&"'`\\]/gu, '').replace(/\s+/g, ' ').trim(), n = [...s].length; return n >= 2 && n <= 20 && /[\p{L}\p{N}]/u.test(s) && !/\p{M}{3,}/u.test(s) && !/https?:|www\.|@/i.test(s) ? s : null; };
+const pts = n => fmt(Number(n) === 1 ? 'pt1' : 'ptN', { n });
+const R = { data: null, off: false, me: null, tag: '', msg: '', err: false, busy: false, edit: false, seq: 0 };
+/* Etiqueta pública del jugador (igual que tagOf en el servidor): sirve para marcar «tú» sin publicar el identificador */
+async function syncTag() {
+  const p = getPlayer(); R.tag = '';
+  if (!p || !window.crypto || !crypto.subtle) return;
+  try { const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('gw|' + p.pid)); R.tag = [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 12); } catch (e) {}
+}
+function take(out) { if (out && out.top && out.week) { R.data = { week: out.week, top: out.top, previous: out.previous }; R.off = false; } if (out && 'me' in out) R.me = out.me; }
+async function loadRank() {
+  const seq = ++R.seq, p = getPlayer();
+  try {
+    const r = await fetch(API + '?day=' + today()); if (!r.ok) throw new Error(r.status);
+    const out = await r.json(); await syncTag(); let me = null;
+    if (p && !out.top.some(x => x.tag === R.tag)) { const m = await fetch(API + '?day=' + today() + '&pid=' + p.pid, { cache: 'no-store' }); if (m.ok) me = (await m.json()).me; }
+    if (seq !== R.seq) return;   // entretanto llegó una respuesta más reciente
+    take(out); R.me = me;
+  } catch (e) { if (seq !== R.seq) return; R.off = true; }
+  renderRank();
+}
+async function post(body) { const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); let out = null; try { out = await r.json(); } catch (e) {} return { ok: r.ok, status: r.status, out: out || {} }; }
+const shortDate = isoDay => new Date(isoDay + 'T12:00:00').toLocaleDateString(S.lang === 'pt' ? 'pt-PT' : S.lang, { day: 'numeric', month: 'short' });
+function rankTable(rows) {
+  const tb = el('tbody');
+  rows.forEach(r => { const you = !!R.tag && r.tag === R.tag, name = el('td', { class: 'gw-rank-n' }, [el('bdi', { text: r.name })]); if (you) name.append(' ', el('span', { class: 'gw-rank-you', text: t('rankYou') })); tb.append(el('tr', you ? { class: 'gw-rank-me' } : {}, [el('td', { text: String(r.rank) }), name, el('td', { text: String(r.games) }), el('td', { text: String(r.points) })])); });
+  return el('table', { class: 'gw-rank-table' }, [el('thead', {}, [el('tr', {}, [el('th', { scope: 'col', text: t('rankPos') }), el('th', { scope: 'col', text: t('rankName') }), el('th', { scope: 'col', text: t('rankGames') }), el('th', { scope: 'col', text: t('rankPts') })])]), tb]);
+}
+function nameForm(id) {
+  const p = getPlayer(), input = el('input', { type: 'text', id, maxlength: '20', autocomplete: 'nickname', autocapitalize: 'words', spellcheck: 'false', placeholder: t('namePh'), 'aria-describedby': id + '-err ' + id + '-note' });
+  if (p) input.value = p.name;
+  const err = el('p', { class: 'gw-join-err', id: id + '-err', role: 'alert' });
+  const f = el('form', { class: 'gw-join', novalidate: '' }, [el('label', { for: id, text: t('nameLabel') }), el('div', { class: 'gw-join-row' }, [input, el('button', { type: 'submit', class: 'btn btn-primary btn-sm', text: t('nameSave') })]), err, el('p', { class: 'gw-join-note', id: id + '-note', text: t('nameNote') })]);
+  input.addEventListener('input', () => { err.textContent = ''; input.removeAttribute('aria-invalid'); });
+  f.addEventListener('submit', async e => {
+    e.preventDefault(); const name = goodName(input.value);
+    if (!name) { err.textContent = ''; input.setAttribute('aria-invalid', 'true'); requestAnimationFrame(() => { err.textContent = t('nameBad'); }); input.focus(); return; }
+    const old = getPlayer(), p = { pid: old ? old.pid : newPid(), name }; store.set('player', p); R.edit = false;
+    if (!old) track('geneword_ranking_joined');
+    await syncTag();
+    const g = S.game, d = store.get('daily_' + S.lang, null);
+    if (g && g.mode === 'daily' && g.status !== 'playing' && !g.sent) sendScore();
+    else if (d && d.status !== 'playing' && d.day === today() && !d.sent && !(g && g.mode === 'daily')) sendResult(d, 'daily_' + S.lang, S.lang, false);   // reto de hoy terminado, con la práctica en pantalla
+    else if (old && old.name !== name) { ++R.seq; try { const r = await post({ action: 'name', pid: p.pid, name, day: today() }); if (r.ok) { ++R.seq; take(r.out); } } catch (e2) {} }
+    renderRank(true); paintJoin();
+  });
+  return f;
+}
+async function leaveRank() {
+  const p = getPlayer(); if (!p || !window.confirm(t('leaveAsk'))) return;
+  try { const r = await post({ action: 'leave', pid: p.pid, day: today() }); if (!r.ok) throw new Error(r.status); ++R.seq; take(r.out); }
+  catch (e) { say(t('leaveErr')); toast(t('leaveErr')); return; }
+  store.del('player'); R.tag = ''; R.me = null; R.msg = ''; R.err = false; R.edit = false;
+  renderRank(true); paintJoin(); say(t('left')); toast(t('left'));
+}
+/* force: reconstruir también el formulario aunque se esté escribiendo en él */
+function renderRank(force) {
+  const box = $('gw-rank-body'); if (!box) return;
+  const cur = $('gw-name-rank'), keep = !force && cur && document.activeElement === cur ? cur.closest('form') : null;
+  box.textContent = '';
+  const d = R.data, p = getPlayer();
+  if (R.off || !d) box.append(el('p', { class: 'gw-rank-sub', text: R.off ? t('rankOff') : t('loading') }));
+  else {
+    box.append(el('p', { class: 'gw-rank-sub', text: fmt('rankSub', { a: shortDate(d.week.from), b: shortDate(d.week.to) }) }));
+    if (d.top.length) box.append(rankTable(d.top)); else box.append(el('p', { text: t('rankEmpty') }));
+    if (p && R.me && !d.top.some(r => r.tag === R.tag)) box.append(el('p', { class: 'gw-rank-mine', text: fmt('rankMe', { r: R.me.rank, p: pts(R.me.points) }) }));
+    if (d.previous && d.previous.top.length) box.append(el('h3', { text: t('rankPrev') }), el('ol', { class: 'gw-podium' }, d.previous.top.map(r => el('li', {}, [el('b', {}, [el('bdi', { text: r.name })]), ' · ' + pts(r.points)]))));
+    box.append(el('p', { class: 'gw-rank-how', text: t('rankHow') }));
+  }
+  if (keep) { box.append(keep); cur.focus(); }
+  else if (p && !R.edit) {
+    const b = el('button', { type: 'button', class: 'gw-reset', text: t('nameChange') }), x = el('button', { type: 'button', class: 'gw-reset', text: t('leave') });
+    b.addEventListener('click', () => { R.edit = true; renderRank(true); const i = $('gw-name-rank'); if (i) i.focus(); });
+    x.addEventListener('click', leaveRank);
+    box.append(el('p', { class: 'gw-rank-as' }, [fmt('playingAs', { n: p.name }) + ' · ', b, ' · ', x]));
+  } else if (!R.off && d) box.append(nameForm('gw-name-rank'));
+}
+/* Marca como enviado el resultado guardado en `key`, sólo si sigue siendo la misma partida */
+function markSent(g, key) { g.sent = true; const d = store.get(key, null); if (d && d.id === g.id && d.day === g.day) store.set(key, { ...d, sent: true }); }
+/* Envía un reto diario terminado. La clave y el idioma se fijan antes de esperar: el jugador puede cambiar de idioma entretanto. */
+async function sendResult(g, key, lang, onscreen) {
+  const p = getPlayer(); if (!p || R.busy) return;
+  R.busy = true; let msg = '', err = false;
+  if (onscreen) { R.msg = t('sending'); R.err = false; paintJoin(); }
+  try {
+    const r = await post({ pid: p.pid, name: p.name, lang, day: g.day, guesses: g.guesses, hint: !!g.hint });
+    if (r.ok) { markSent(g, key); ++R.seq; take(r.out); msg = r.out.counted ? fmt('sent', { n: pts(r.out.points), t: pts(r.out.total) }) : fmt('sentDup', { t: pts(r.out.total) }); }
+    else if (r.status === 400) { markSent(g, key); msg = t('sendErr'); }   // el servidor no lo admite: no tiene sentido reintentar
+    else throw new Error(r.status);
+  } catch (e) { msg = t('sendErr'); err = true; }
+  R.busy = false;
+  if (onscreen && S.game === g) { R.msg = msg; R.err = err; paintJoin(); say(msg); }
+  if (!err) renderRank();
+}
+function sendScore() { const g = S.game; if (g && g.mode === 'daily' && g.status !== 'playing' && !g.sent) sendResult(g, 'daily_' + g.lang, g.lang, true); }
+function paintJoin() {
+  const box = $('gw-join'); if (!box) return; box.textContent = '';
+  if (!getPlayer()) { box.append(nameForm('gw-name-end')); return; }
+  const kids = [R.msg ? R.msg + ' ' : ''];
+  if (R.err) { const b = el('button', { type: 'button', class: 'gw-reset', text: t('retry') }); b.addEventListener('click', sendScore); kids.push(b, ' · '); }
+  kids.push(el('a', { href: '#ranking', text: t('rankSee') }));
+  box.append(el('p', { class: 'gw-join-msg' }, kids));
+}
+window.addEventListener('online', sendScore);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) sendScore(); });
 
 /* ---------- estadísticas ---------- */
 function renderStats() {
@@ -268,4 +383,5 @@ document.addEventListener('i18n:applied', e => { const l = toLang(e.detail && e.
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.mode === 'daily' && S.game && S.game.day !== today() && (S.game.status !== 'playing' || !S.game.guesses.length)) start(); });
 
 applyLang(); start({ first: true }); track('geneword_page_view');
+loadRank();
 if (!S.picked) { const d = $('gw-d-lang'); d.dataset.ptr = '1'; try { d.showModal(); } catch (e) {} }
