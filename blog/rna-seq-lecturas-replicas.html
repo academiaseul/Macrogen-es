@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Cuántas lecturas y réplicas necesito para RNA-Seq? | Blog Macrogen Iberoamérica</title>
+<meta name="description" content="Lecturas por muestra y réplicas biológicas en RNA-Seq según tu objetivo: expresión diferencial, isoformas, lncRNA, small RNA y bacterias, con tabla de decisión.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/img/favicon-192.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#001E62">
+<link rel="stylesheet" href="../assets/css/main.css?v=20261212b">
+
+<link rel="canonical" href="https://macrogen-es.com/blog/rna-seq-lecturas-replicas">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Macrogen Iberoamérica">
+<meta property="og:url" content="https://macrogen-es.com/blog/rna-seq-lecturas-replicas">
+<meta property="og:title" content="¿Cuántas lecturas y réplicas necesito para RNA-Seq? | Macrogen Blog">
+<meta property="og:description" content="Lecturas por muestra y réplicas biológicas en RNA-Seq según tu objetivo: expresión diferencial, isoformas, lncRNA, small RNA y bacterias, con tabla de decisión.">
+<meta property="og:image" content="https://macrogen-es.com/assets/img/blog/novaseq-x-plus-og.jpg">
+<meta property="article:published_time" content="2026-12-26">
+<meta property="article:section" content="NGS">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="¿Cuántas lecturas y réplicas necesito para RNA-Seq?">
+<meta name="twitter:description" content="20–30 M para expresión diferencial, más para isoformas y lncRNA, menos para small RNA y bacterias. Y por qué una réplica más suele valer más que 30 millones de lecturas extra.">
+<meta name="twitter:image" content="https://macrogen-es.com/assets/img/blog/novaseq-x-plus-og.jpg">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9W3JGVHY2D"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','wait_for_update':500});gtag('config','G-9W3JGVHY2D',{'anonymize_ip':true});</script>
+
+
+<!-- ============ Schema.org BlogPosting ============ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "¿Cuántas lecturas y réplicas necesito para RNA-Seq? Guía de diseño experimental",
+  "description": "Lecturas por muestra y réplicas biológicas en RNA-Seq según tu objetivo: expresión diferencial, isoformas, lncRNA, small RNA y bacterias, con tabla de decisión.",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "inLanguage": "es",
+  "url": "https://macrogen-es.com/blog/rna-seq-lecturas-replicas",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://macrogen-es.com/blog/rna-seq-lecturas-replicas"
+  },
+  "image": "https://macrogen-es.com/assets/img/blog/novaseq-x-plus-og.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Macrogen Iberoamérica",
+    "url": "https://macrogen-es.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Macrogen Iberoamérica",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://macrogen-es.com/assets/img/logo.png"
+    }
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+
+
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="/" class="nav-logo" aria-label="Macrogen Iberoamérica">
+      <img src="../assets/img/logo.png" alt="Macrogen — Humanizing Genomics" class="logo-img" width="522" height="147">
+      <span class="region-tag">Iberoamérica<small>ES · PT · CL · PE</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="Abrir menú" data-i18n-attr="aria-label:nav.menu_open" aria-expanded="false">☰</button>
+    <ul class="nav-menu">
+      <li class="nav-dropdown"><a href="../servicios" data-i18n="nav.services">Servicios</a>
+        <div class="nav-megamenu" aria-label="Catálogo de servicios">
+          <div class="megamenu-col">
+            <h5 data-i18n-html="megamenu.ngs_title">NGS · Secuenciación <span class="count">(6)</span></h5>
+            <a href="../servicios/wgs-genoma-completo"><strong>WGS</strong><small data-i18n="megamenu.wgs_sub">Whole Genome Sequencing</small></a>
+            <a href="../servicios/wes-exoma"><strong>WES</strong><small data-i18n="megamenu.wes_sub">Whole Exome Sequencing</small></a>
+            <a href="../servicios/rna-seq-transcriptoma"><strong>RNA-Seq</strong><small data-i18n="megamenu.rnaseq_sub">Transcriptoma</small></a>
+            <a href="../servicios/single-cell"><strong>Single Cell</strong><small data-i18n="megamenu.singlecell_sub">10x Chromium</small></a>
+            <a href="../servicios/metagenomica-16s"><strong>Metagenómica</strong><small data-i18n="megamenu.metagenoma_sub">16S · 18S · shotgun</small></a>
+            <a href="../servicios/epigenoma"><strong>Epigenoma</strong><small data-i18n="megamenu.epigenoma_sub">WGBS · RRBS · ChIP-seq</small></a>
+          </div>
+          <div class="megamenu-col">
+            <h5 data-i18n-html="megamenu.ces_title">CES · Sanger y Nanopore <span class="count">(5)</span></h5>
+            <a href="../servicios/secuenciacion-sanger"><strong>Sanger</strong><small data-i18n="megamenu.sanger_sub">ABI 3730xl · TAT 24–48h</small></a>
+            <a href="../servicios/analisis-de-fragmentos"><strong>Análisis de fragmentos</strong><small>GeneScan · SSR · MSI</small></a>
+            <a href="../servicios/identificacion-bacteriana-16s"><strong>Identificación 16S/ITS</strong><small>Bacterias · hongos · BLAST</small></a>
+            <a href="../servicios/autenticacion-lineas-celulares-str"><strong>Cell Line ID · STR</strong><small>PowerPlex Fusion 6c · ICLAC</small></a>
+            <a href="../servicios/secuenciacion-plasmido-completo" class="mega-new"><strong><span data-i18n="megamenu.wps_name">WPS · Plásmido completo</span><span class="mega-badge" data-i18n="megamenu.new_badge">Nuevo</span></strong><small data-i18n="megamenu.wps_sub">Oxford Nanopore · sin cebadores</small></a>
+            <h5 style="margin-top:18px;" data-i18n-html="megamenu.other_title">Análisis &amp; Otros <span class="count">(2)</span></h5>
+            <a href="../servicios/microarrays"><strong>Microarrays</strong><small data-i18n="megamenu.microarray_sub">Affymetrix · Illumina</small></a>
+            <a href="../servicios/bioinformatica"><strong>Bioinformática</strong><small data-i18n="megamenu.bioinformatica_sub">Pipelines GATK</small></a>
+          </div>
+          <div class="megamenu-col">
+            <h5 data-i18n-html="megamenu.synth_title">Síntesis · Oligos &amp; Genes <span class="count">(4)</span></h5>
+            <a href="../servicios/sintesis-oligos-adn"><strong>DNA Oligos</strong><small data-i18n="megamenu.dna_sub">Desde $0,20 / base · MALDI-TOF</small></a>
+            <a href="../servicios/sintesis-oligos-arn"><strong>RNA Oligos</strong><small data-i18n="megamenu.rna_sub">Desde $4 / base · MerMade 12</small></a>
+            <a href="../servicios/sintesis-peptidos"><strong>Péptidos</strong><small data-i18n="megamenu.peptide_sub">Desde $77 · 3 mg garantizados</small></a>
+            <a href="../servicios/sintesis-de-genes"><strong>Gene Synthesis</strong><small data-i18n="megamenu.gene_sub">Desde $180 · validación Sanger</small></a>
+          </div>
+          <div class="megamenu-footer">
+            <span data-i18n="megamenu.footer_text">Genómica y síntesis · 1 sola ventanilla · Madrid + Santiago</span>
+            <a href="../recursos/primer-designer" class="view-all" translate="no">Primer Designer · gratis →</a>
+            <a href="../servicios" class="view-all" data-i18n="megamenu.footer_view_all">Ver catálogo completo →</a>
+          </div>
+        </div>
+      </li>
+      <li><a href="../cotizador" data-nav="cotizador">NGS Explorador</a></li>
+      <li><a href="../recursos/primer-designer" data-nav="primer-designer" translate="no">Primer Designer</a></li>
+      <li class="nav-calc"><a href="../recursos/calculadora-de-lecturas" data-nav="calculadora" data-short="Calc. lecturas" data-i18n-attr="data-short:nav.read_calc_short" translate="no"><span class="nav-full" data-i18n="nav.read_calc">Calculadora de lecturas</span></a></li>
+      <li><a href="../servicios" data-nav="precios">Precios</a></li>
+      <li><a href="../recursos" data-nav="recursos">Recursos</a></li>
+      <li><a href="../blog" class="active" data-i18n="nav.blog">Blog</a></li>
+      <li><a href="../nosotros" data-i18n="nav.about">Nosotros</a></li>
+      <li><a href="../contacto" data-i18n="nav.contact">Contacto</a></li>
+      <li class="nav-lang"><div class="lang-switcher" data-lang-switcher></div></li>
+      <li class="nav-cta"><a href="../contacto" class="btn btn-primary btn-sm" data-i18n="nav.quote_cta">Solicitar cotización</a></li>
+    </ul>
+  </div>
+</header>
+
+<article id="main" class="article">
+  <div class="container-narrow">
+    <div class="breadcrumb"><a href="../blog">Blog</a> <span class="sep">/</span> NGS</div>
+
+    <header class="article-header">
+      <div class="meta"><span class="cat">NGS · RNA-Seq</span> · 26 diciembre 2026 · 10 min de lectura</div>
+      <h1>¿Cuántas lecturas y réplicas necesito para RNA-Seq? Guía de diseño experimental</h1>
+      <p style="font-size:1.1rem; color:var(--mc-mute); margin-bottom:0;">¿20 millones de lecturas o 60? ¿Tres réplicas o seis? Esta guía resume cuántas lecturas por muestra conviene pedir según lo que quieras medir, por qué las réplicas biológicas pesan más que la profundidad y qué decidir sobre librería, hebra y tipo de lectura antes de enviar tus muestras.</p>
+    </header>
+
+    <figure class="rs-hero" style="margin:32px 0 40px; padding:0;">
+      <div style="background:#0A1929; border-radius:14px; padding:28px; box-shadow:0 8px 24px rgba(27,42,87,0.18);">
+        <div style="background:#F8FAFC; border-radius:10px; padding:16px;">
+          <div style="font-size:9px; font-weight:800; letter-spacing:2px; color:#54637A; text-transform:uppercase; margin-bottom:10px;">Réplicas frente a profundidad · esquema</div>
+          <svg viewBox="0 0 560 320" role="img" aria-labelledby="rs-fig1-title rs-fig1-desc" style="display:block; width:100%; max-width:600px; height:auto; margin:0 auto;" font-family="Inter, Arial, sans-serif">
+            <title id="rs-fig1-title">Esquema de potencia estadística frente a lecturas por muestra para 2, 3 y 6 réplicas</title>
+            <desc id="rs-fig1-desc">Tres curvas ilustrativas que suben rápido hasta unos 20–30 millones de lecturas y luego se aplanan; la curva de 6 réplicas queda muy por encima de la de 3 y la de 2. El punto B, 6 réplicas con 30 millones, queda por encima del punto A, 3 réplicas con 60 millones.</desc>
+            <defs>
+              <marker id="rs-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 z" fill="#E0004D"/>
+              </marker>
+            </defs>
+            <rect x="140" y="56" width="35" height="200" fill="#DDF4F1"/>
+            <text class="rs-fs" x="157.5" y="46" text-anchor="middle" font-size="13" font-weight="600" fill="#007368">20–30 M</text>
+            <g stroke="#E3E8EF" stroke-width="1">
+              <line x1="70" y1="56" x2="420" y2="56"/>
+              <line x1="70" y1="106" x2="420" y2="106"/>
+              <line x1="70" y1="156" x2="420" y2="156"/>
+              <line x1="70" y1="206" x2="420" y2="206"/>
+            </g>
+            <g stroke="#8A97AB" stroke-width="1.2">
+              <line x1="70" y1="56" x2="70" y2="256"/>
+              <line x1="70" y1="256" x2="420" y2="256"/>
+            </g>
+            <g class="rs-fs" font-size="13" fill="#54637A" text-anchor="middle">
+              <text x="70" y="278">0</text>
+              <text x="140" y="278">20</text>
+              <text x="210" y="278">40</text>
+              <text x="280" y="278">60</text>
+              <text x="350" y="278">80</text>
+              <text x="420" y="278">100</text>
+            </g>
+            <text class="rs-fs" x="245" y="310" text-anchor="middle" font-size="14" fill="#2A3A52">Lecturas por muestra (millones)</text>
+            <text class="rs-fs" transform="translate(19 156) rotate(-90)" text-anchor="middle" font-size="14" fill="#2A3A52">Potencia (esquema)</text>
+            <text class="rs-fx" x="62" y="61" text-anchor="end" font-size="12" fill="#54637A">alta</text>
+            <text class="rs-fx" x="62" y="256" text-anchor="end" font-size="12" fill="#54637A">baja</text>
+            <g fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+              <path stroke="#9AA7B8" d="M70.0 256.0 L87.5 225.3 L105.0 205.2 L122.5 191.8 L140.0 183.0 L157.5 177.2 L175.0 173.4 L192.5 170.9 L210.0 169.2 L227.5 168.1 L245.0 167.4 L262.5 166.9 L280.0 166.6 L297.5 166.4 L315.0 166.3 L332.5 166.2 L350.0 166.1 L367.5 166.1 L385.0 166.1 L402.5 166.0 L420.0 166.0"/>
+              <path stroke="#007368" d="M70.0 256.0 L87.5 213.8 L105.0 185.9 L122.5 167.5 L140.0 155.4 L157.5 147.4 L175.0 142.2 L192.5 138.7 L210.0 136.5 L227.5 134.9 L245.0 133.9 L262.5 133.3 L280.0 132.8 L297.5 132.5 L315.0 132.4 L332.5 132.3 L350.0 132.2 L367.5 132.1 L385.0 132.1 L402.5 132.1 L420.0 132.1"/>
+              <path stroke="#001E62" d="M70.0 256.0 L87.5 197.4 L105.0 158.7 L122.5 133.3 L140.0 116.5 L157.5 105.4 L175.0 98.1 L192.5 93.3 L210.0 90.1 L227.5 88.1 L245.0 86.7 L262.5 85.7 L280.0 85.2 L297.5 84.8 L315.0 84.5 L332.5 84.3 L350.0 84.2 L367.5 84.1 L385.0 84.1 L402.5 84.0 L420.0 84.0"/>
+            </g>
+            <g class="rs-fs" font-size="14" font-weight="600">
+              <text x="428" y="89" fill="#001E62">6 réplicas</text>
+              <text x="428" y="137" fill="#007368">3 réplicas</text>
+              <text x="428" y="171" fill="#6B7A90">2 réplicas</text>
+            </g>
+            <line x1="272.5" y1="130.5" x2="184" y2="101" stroke="#E0004D" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#rs-arrow)"/>
+            <circle cx="280" cy="132.8" r="6.5" fill="#007368" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="175" cy="98.1" r="6.5" fill="#001E62" stroke="#FFFFFF" stroke-width="2"/>
+            <text class="rs-fs" x="284" y="157" font-size="14" font-weight="700" fill="#007368">A · 3 × 60 M</text>
+            <text class="rs-fs" x="184" y="74" font-size="14" font-weight="700" fill="#001E62">B · 6 × 30 M</text>
+          </svg>
+        </div>
+        <div style="text-align:center; color:#fff; padding-top:12px;">
+          <span style="font-size:11px; letter-spacing:2.5px; font-weight:700; color:#3FA9C9; text-transform:uppercase;">Diseño experimental RNA-Seq</span>
+          <p style="font-size:13px; color:#A8C0E0; margin:8px 0 0;">Esquema ilustrativo, no son datos reales. La potencia para detectar genes diferenciales sube rápido con las primeras decenas de millones de lecturas y luego se aplana; cada réplica añadida eleva el techo. A (3 réplicas × 60 M) y B (6 réplicas × 30 M) usan las mismas lecturas por condición, 180 M, pero B detecta más.</p>
+        </div>
+      </div>
+    </figure>
+
+    <div class="article-body">
+      <style>
+      #main .article-body > p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+      #main .article-body .rs-fig { margin: 22px auto 30px; padding: 0; text-align: center; }
+      #main .article-body .rs-fig svg { display: block; width: 100%; max-width: 600px; height: auto; margin: 0 auto; background: #fff; border: 1px solid var(--mc-line); border-radius: 8px; padding: 8px 10px; box-sizing: border-box; }
+      #main .article-body .rs-fig figcaption { font-size: 12.5px; color: var(--mc-mute); margin: 10px auto 0; max-width: 600px; text-align: center; }
+      #main .article-body .table-scroll { margin: 24px 0; }
+      #main .article-body .table-scroll .spec-table { min-width: 640px; margin: 0; }
+      #main .article-body .rs-note { font-size: 12.5px; color: var(--mc-mute); margin-top: 8px; }
+      @media (max-width: 600px) {
+        #main .rs-hero > div { padding: 10px !important; }
+        #main .rs-hero > div > div:first-child { padding: 8px !important; }
+      }
+      @media (max-width: 520px) {
+        #main .rs-hero > div { padding: 8px !important; }
+        #main .rs-hero > div > div:first-child { padding: 6px !important; }
+        #main .rs-hero svg .rs-fs { font-size: 20px; }
+        #main .rs-hero svg .rs-fx { font-size: 18px; }
+        #main .article-body .rs-fig svg { padding: 4px; }
+        #main .article-body .rs-fig svg .rs-fh { font-size: 20px; }
+        #main .article-body .rs-fig svg .rs-fl { font-size: 19px; }
+        #main .article-body .rs-fig svg .rs-fm { font-size: 19px; }
+      }
+      </style>
+      <p>Es la primera pregunta de casi cualquier proyecto de <strong>RNA-Seq</strong>: ¿cuántas lecturas necesito por muestra? En nuestra guía sobre <a href="cobertura-secuenciacion">cuánta cobertura pedir en WGS y WES</a> le dedicamos apenas un par de líneas. Aquí la desarrollamos, porque en RNA-Seq la profundidad es solo la mitad de la respuesta: la otra mitad son las <strong>réplicas biológicas</strong>.</p>
+      <p>La respuesta corta: para expresión diferencial de genes en un organismo con buen genoma de referencia, unos <strong>20–30 millones de lecturas por muestra</strong> y <strong>al menos tres réplicas biológicas por condición</strong> son un buen punto de partida. Si el presupuesto obliga a elegir, casi siempre rinde más añadir réplicas que lecturas.</p>
+
+      <div style="background:#EAF6FB; border-left:3px solid var(--mc-teal); border-radius:8px; padding:16px 20px; margin:20px 0;">
+        <strong style="color:var(--mc-navy-ink); display:block; margin-bottom:6px;">Antes de nada: ¿lecturas o pares?</strong>
+        <p style="margin:0; font-size:13.5px; line-height:1.65;">Con lecturas pareadas, cada fragmento de ADNc produce dos lecturas (R1 y R2). Unas guías cuentan pares y otras, lecturas individuales; en los reportes de ejemplo de Macrogen, «Total reads» cuenta R1 y R2 por separado. En este artículo, las cifras se refieren a <strong>fragmentos</strong>: un par cuenta como uno. Comprueba en qué unidad está tu cotización, porque la diferencia es el doble.</p>
+      </div>
+
+      <h2>1. Lecturas por muestra según el objetivo</h2>
+      <p>Entre los objetivos con ARN eucariota, contar lecturas por gen para comparar condiciones es de los menos exigentes. Reconstruir isoformas o cuantificar transcritos poco abundantes pide muchas más lecturas y, a veces, otra librería. Y como unos pocos genes muy expresados acaparan buena parte de las lecturas, la profundidad extra sirve sobre todo para ver mejor los genes de expresión baja.</p>
+
+      <h3>Expresión diferencial de genes</h3>
+      <p>Es el caso más común. Los estándares de ENCODE para RNA-seq de ARN largo toman como referencia unos <strong>30 millones de lecturas alineadas por réplica</strong>, y muchos estudios funcionan bien con 20–30 millones. Por encima, el número de genes diferenciales detectados sigue creciendo, pero cada vez más despacio.</p>
+      <p>Nuestro mRNA-Seq estándar está pensado para este caso y se sitúa en esa referencia o algo por encima: 6–9 Gb por muestra en 2 × 100 pb, unos 30–45 millones de pares. En el <a href="../assets/docs/sample-reports-interactive/rna-transcriptome-basic-deg/report.html" target="_blank" rel="noopener">reporte interactivo de ejemplo</a> (tres controles frente a tres tratados, pareadas de 101 pb), cada muestra tiene entre 65 y 97 millones de lecturas filtradas contando R1 y R2 por separado: entre unos 33 y 49 millones de pares.</p>
+
+      <h3>Cambios pequeños y genes poco expresados</h3>
+      <p>Si esperas cambios sutiles (de 1,5 veces o menos) o te interesan genes de baja expresión, subir a 30–50 millones ayuda a que acumulen lecturas suficientes para el test. Pero aquí las réplicas importan aún más: con efectos pequeños, lo que decide si un cambio sale significativo es la variabilidad entre individuos.</p>
+
+      <h3>Isoformas, splicing alternativo y fusiones</h3>
+      <p>Para cuantificar isoformas o estudiar el splicing alternativo, el análisis depende de las lecturas que cruzan uniones exón-exón, que son solo una parte del total. Por eso se suele subir a <strong>50–100 millones de pares</strong>, con lecturas pareadas y, si es posible, más largas (2 × 150 pb). Lo mismo vale para detectar fusiones génicas, que se apoyan en lecturas y pares que cruzan el punto de unión.</p>
+      <p>Si necesitas la estructura completa de cada transcrito, <strong>Iso-Seq</strong> en PacBio Revio secuencia transcritos completos (lecturas HiFi de 1,5 a 10 kb) sin necesidad de ensamblarlos.</p>
+
+      <h3>lncRNA y ARN no poliadenilado</h3>
+      <p>Los ARN largos no codificantes suelen expresarse a niveles más bajos que los mRNA y de forma más específica de tejido, y no todos llevan cola poly-A. Para estudiarlos conviene una librería de <strong>ARN total con depleción de rRNA</strong>, con hebra, y unos 50–100 millones de pares. Parte de las lecturas caerá en intrones, así que necesitas más lecturas totales para la misma cobertura de exones.</p>
+
+      <h3>small RNA y miRNA</h3>
+      <p>Un miRNA maduro mide unos 22 nucleótidos, así que una sola lectura corta lo cubre entero. Por eso el small RNA-Seq se hace en <strong>single-end</strong> (75 ciclos en nuestro servicio) y con menos profundidad: unos <strong>10–20 millones de lecturas</strong> por muestra. No todas serán útiles: parte corresponde a fragmentos de rRNA y tRNA, a otros ARN pequeños o a dímeros de adaptador.</p>
+
+      <h3>Bacterias</h3>
+      <p>El mRNA bacteriano no tiene la cola poly-A estable del mRNA eucariota, así que hay que <strong>eliminar el rRNA</strong>, que supone la gran mayoría del ARN total. Como el transcriptoma es mucho más pequeño, la expresión diferencial suele resolverse con <strong>unos 10–20 millones de lecturas útiles</strong> (no ribosómicas). Deja margen por si la depleción no es completa, y pide bastante más si trabajas con comunidades mixtas o con huésped y patógeno a la vez.</p>
+
+      <h2>2. Réplicas: por qué pesan más que la profundidad</h2>
+      <p>Un análisis de expresión diferencial compara la diferencia entre condiciones con la variabilidad <em>dentro</em> de cada condición, y esa variabilidad solo se estima con réplicas biológicas. La profundidad reduce el ruido de conteo de cada gen, pero no dice nada sobre cuánto varían entre sí tus ratones, tus plantas o tus cultivos.</p>
+      <p>Por eso, superados unos 10–20 millones de lecturas por muestra, cada réplica adicional suele aportar más potencia estadística que más profundidad. Un estudio muy citado que comparó directamente ambas opciones encontró que, por encima de unos 10 millones de lecturas, añadir réplicas aumentaba más la detección de genes diferenciales que añadir profundidad. Otro, con 48 réplicas por condición en levadura, recomendó al menos seis réplicas, y al menos doce para detectar también los cambios pequeños.</p>
+
+      <h3>¿Cuántas réplicas?</h3>
+      <ul>
+        <li><strong>Tres por condición</strong> es el mínimo práctico. ENCODE pide al menos dos, pero con dos no puedes detectar una muestra anómala ni prescindir de ella.</li>
+        <li><strong>De cuatro a seis</strong> si los efectos son moderados o la variabilidad es alta: animales no consanguíneos, plantas de campo, muestras humanas.</li>
+        <li><strong>Seis o más</strong> si buscas cambios pequeños o trabajas con poblaciones muy heterogéneas.</li>
+        <li><strong>Una de reserva</strong>: si necesitas tres, recoge cuatro, por si alguna no pasa el control de calidad.</li>
+      </ul>
+      <p>Con datos previos o un piloto, puedes estimar el número de réplicas con un análisis de potencia, por ejemplo con los paquetes de Bioconductor RNASeqPower o PROPER.</p>
+
+      <h3>Réplicas biológicas frente a técnicas</h3>
+      <p>Una <strong>réplica biológica</strong> es una unidad experimental independiente: otro animal, otra planta, otro cultivo crecido y tratado por separado. Una <strong>réplica técnica</strong> es la misma muestra medida varias veces, como el mismo ARN en dos librerías. En RNA-Seq con Illumina la variabilidad técnica es baja frente a la biológica, así que las réplicas técnicas rara vez compensan y nunca sustituyen a las biológicas. En líneas celulares, tres pocillos del mismo frasco tratados a la vez se parecen mucho a réplicas técnicas: mejor cultivos independientes, en días o pases distintos.</p>
+
+      <h3>¿Y si junto varias muestras en una?</h3>
+      <p>Mezclar el ARN de varios individuos en una sola librería por condición (<em>pooling</em>) ahorra costos, pero sin varias muestras independientes por condición no se puede estimar la variabilidad. Además, un individuo atípico puede dominar la mezcla sin que lo notes. Si el material es tan escaso que no queda otra, prepara <strong>varios pools independientes por condición</strong>, con el mismo número de individuos, y trata cada pool como una réplica.</p>
+
+      <h2>3. Efecto lote: reparte las condiciones</h2>
+      <p>El efecto lote es cualquier diferencia sistemática que introduce la forma de procesar las muestras: el día de extracción, la persona, el lote de reactivo o la tanda de librerías. No se puede eliminar del todo, pero sí repartir para que no se confunda con tu variable de interés.</p>
+
+      <figure class="rs-fig">
+        <svg viewBox="0 0 560 380" role="img" aria-labelledby="rs-fig2-title rs-fig2-desc" font-family="Inter, Arial, sans-serif">
+          <title id="rs-fig2-title">Diseño confundido frente a diseño equilibrado por lotes</title>
+          <desc id="rs-fig2-desc">Arriba, los tres controles se procesan en el lote 1 y los tres tratados en el lote 2, de modo que lote y condición coinciden. Abajo, cada uno de tres lotes contiene un control y un tratado.</desc>
+          <rect x="330" y="22" width="14" height="14" rx="3" fill="#E8EDF5" stroke="#001E62" stroke-width="1.2"/>
+          <text class="rs-fm" x="350" y="34" font-size="13" fill="#2A3A52">Control</text>
+          <rect x="432" y="22" width="14" height="14" rx="3" fill="#DDF4F1" stroke="#007368" stroke-width="1.2"/>
+          <text class="rs-fm" x="452" y="34" font-size="13" fill="#2A3A52">Tratado</text>
+
+          <text class="rs-fh" x="16" y="34" font-size="15" font-weight="700" fill="#001E62">1 · Diseño confundido</text>
+          <rect x="16" y="48" width="254" height="84" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+          <text class="rs-fm" x="28" y="68" font-size="12.5" fill="#54637A">Lote 1 · día 1</text>
+          <rect x="290" y="48" width="254" height="84" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+          <text class="rs-fm" x="302" y="68" font-size="12.5" fill="#54637A">Lote 2 · día 2</text>
+          <g stroke-width="1.4">
+            <rect x="28" y="80" width="66" height="38" rx="6" fill="#E8EDF5" stroke="#001E62"/>
+            <rect x="104" y="80" width="66" height="38" rx="6" fill="#E8EDF5" stroke="#001E62"/>
+            <rect x="180" y="80" width="66" height="38" rx="6" fill="#E8EDF5" stroke="#001E62"/>
+            <rect x="302" y="80" width="66" height="38" rx="6" fill="#DDF4F1" stroke="#007368"/>
+            <rect x="378" y="80" width="66" height="38" rx="6" fill="#DDF4F1" stroke="#007368"/>
+            <rect x="454" y="80" width="66" height="38" rx="6" fill="#DDF4F1" stroke="#007368"/>
+          </g>
+          <g class="rs-fl" font-size="14" font-weight="700" text-anchor="middle">
+            <text x="61" y="105" fill="#001E62">C1</text>
+            <text x="137" y="105" fill="#001E62">C2</text>
+            <text x="213" y="105" fill="#001E62">C3</text>
+            <text x="335" y="105" fill="#007368">T1</text>
+            <text x="411" y="105" fill="#007368">T2</text>
+            <text x="487" y="105" fill="#007368">T3</text>
+          </g>
+          <g class="rs-fm" font-size="13" fill="#2A3A52">
+            <text x="16" y="158">Lote y condición coinciden: no se puede saber si una</text>
+            <text x="16" y="182">diferencia viene del tratamiento o del día de procesado.</text>
+          </g>
+
+          <text class="rs-fh" x="16" y="218" font-size="15" font-weight="700" fill="#007368">2 · Diseño equilibrado</text>
+          <rect x="16" y="232" width="170" height="84" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+          <text class="rs-fm" x="28" y="252" font-size="12.5" fill="#54637A">Lote 1 · día 1</text>
+          <rect x="197" y="232" width="170" height="84" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+          <text class="rs-fm" x="209" y="252" font-size="12.5" fill="#54637A">Lote 2 · día 2</text>
+          <rect x="378" y="232" width="170" height="84" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+          <text class="rs-fm" x="390" y="252" font-size="12.5" fill="#54637A">Lote 3 · día 3</text>
+          <g stroke-width="1.4">
+            <rect x="28" y="264" width="66" height="38" rx="6" fill="#E8EDF5" stroke="#001E62"/>
+            <rect x="106" y="264" width="66" height="38" rx="6" fill="#DDF4F1" stroke="#007368"/>
+            <rect x="209" y="264" width="66" height="38" rx="6" fill="#E8EDF5" stroke="#001E62"/>
+            <rect x="287" y="264" width="66" height="38" rx="6" fill="#DDF4F1" stroke="#007368"/>
+            <rect x="390" y="264" width="66" height="38" rx="6" fill="#E8EDF5" stroke="#001E62"/>
+            <rect x="468" y="264" width="66" height="38" rx="6" fill="#DDF4F1" stroke="#007368"/>
+          </g>
+          <g class="rs-fl" font-size="14" font-weight="700" text-anchor="middle">
+            <text x="61" y="289" fill="#001E62">C1</text>
+            <text x="139" y="289" fill="#007368">T1</text>
+            <text x="242" y="289" fill="#001E62">C2</text>
+            <text x="320" y="289" fill="#007368">T2</text>
+            <text x="423" y="289" fill="#001E62">C3</text>
+            <text x="501" y="289" fill="#007368">T3</text>
+          </g>
+          <g class="rs-fm" font-size="13" fill="#2A3A52">
+            <text x="16" y="342">Cada lote incluye ambas condiciones: el análisis puede</text>
+            <text x="16" y="366">estimar el efecto del lote y descontarlo.</text>
+          </g>
+        </svg>
+        <figcaption>Mismas seis muestras, dos formas de procesarlas. Si cada condición va en un lote distinto, el efecto del lote queda confundido con el del tratamiento.</figcaption>
+      </figure>
+
+      <p>La regla: <strong>cada lote debe contener muestras de todas las condiciones</strong>, en proporciones parecidas. Así, el análisis puede incluir el lote como factor (por ejemplo, un diseño <code>~ lote + condición</code> en DESeq2) y descontar su efecto. Si cada condición se procesó en un lote distinto, ningún método estadístico puede separarlos.</p>
+      <p>En la práctica: asigna el orden de extracción al azar o alternando condiciones, extrae todo el ARN de una vez si puedes y anota la fecha, la persona, el lote de kit y la calidad del ARN de cada muestra. Si el proyecto lo permite, envía todas las muestras juntas en lugar de en tandas.</p>
+
+      <h2>4. Librería: poly-A o depleción, hebra y tipo de lectura</h2>
+      <h3>Selección poly-A o depleción de rRNA</h3>
+      <p>La <strong>selección poly-A</strong> captura los mRNA con cola de poliadenina y concentra las lecturas en exones de genes codificantes: es la opción más eficiente para expresión diferencial, pero necesita ARN íntegro. Según los <a href="../assets/docs/SQC_Criteria_SRS.pdf" target="_blank" rel="noopener">criterios de QC de Macrogen</a>, la librería TruSeq Stranded mRNA pide un RIN de 7 o más. Con ARN degradado, la captura por la cola sesga la cobertura hacia el extremo 3′.</p>
+      <p>La <strong>depleción de rRNA</strong> (Ribo-Zero) retira el ARN ribosómico y conserva el resto: mRNA, lncRNA, ARN sin poly-A y premensajeros. Es la opción para ARN no codificante y para bacterias y, en general, tolera mejor el ARN parcialmente degradado; hay variantes según la muestra (Gold, Globin, Plant, Microbe y Plus). Aun así, en los criterios de QC de Macrogen las librerías TruSeq Stranded Total RNA con Ribo-Zero también piden un RIN de 7 o más. Para ARN degradado o de FFPE hay kits específicos que se evalúan por DV200 (porcentaje de fragmentos de más de 200 nucleótidos) en lugar de por RIN.</p>
+
+      <h3>Librerías con hebra</h3>
+      <p>Una librería <strong>con hebra</strong> (<em>stranded</em>) conserva de qué cadena procede cada transcrito. Importa cuando dos genes se solapan en hebras opuestas o hay transcritos antisentido, y es casi imprescindible para lncRNA y para bacterias, donde los genes están muy juntos. Nuestras librerías estándar, TruSeq Stranded mRNA y TruSeq Stranded Total RNA, ya son con hebra.</p>
+
+      <h3>Single-end o pareadas</h3>
+      <p>Para contar lecturas por gen, las single-end de 50–75 pb dan resultados muy parecidos a las pareadas. Las <strong>pareadas</strong> ganan cuando importa la estructura: splicing, isoformas, fusiones, genes parálogos o variantes en el transcrito. Como nuestro mRNA-Seq ya es de 2 × 100 pb y el Total RNA-Seq de 2 × 150 pb, la pregunta práctica suele ser cuántas lecturas pedir. La excepción es el small RNA-Seq, en single-end.</p>
+
+      <h2>5. Tabla de decisión</h2>
+      <p>Un resumen orientativo para empezar a planificar. Ajústalo a tu organismo, a la calidad de tu ARN y a la variabilidad que esperes.</p>
+      <div class="table-scroll">
+        <table class="spec-table">
+          <thead>
+            <tr><th>Objetivo</th><th>Lecturas por muestra*</th><th>Tipo de lectura y librería</th><th>Réplicas biológicas por condición</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Expresión diferencial de genes (eucariota con genoma de referencia)</td><td>20–30 M</td><td>Pareadas 2 × 100 pb · poly-A con hebra</td><td>3 como mínimo; 4–6 recomendable</td></tr>
+            <tr><td>Cambios pequeños o genes poco expresados</td><td>30–50 M</td><td>Pareadas · poly-A o depleción de rRNA</td><td>6 o más</td></tr>
+            <tr><td>Isoformas y splicing alternativo</td><td>50–100 M</td><td>Pareadas 2 × 100–150 pb · con hebra (Iso-Seq para transcritos completos)</td><td>3 o más</td></tr>
+            <tr><td>Fusiones génicas (investigación)</td><td>50–100 M</td><td>Pareadas 2 × 150 pb</td><td>Según el diseño; 3 o más si comparas grupos</td></tr>
+            <tr><td>lncRNA y ARN sin poly-A</td><td>50–100 M</td><td>Pareadas 2 × 150 pb · ARN total con depleción de rRNA, con hebra</td><td>3 o más</td></tr>
+            <tr><td>small RNA y miRNA</td><td>10–20 M</td><td>Single-end 75 ciclos · librería de small RNA</td><td>3 o más; más en biofluidos</td></tr>
+            <tr><td>Bacterias (expresión diferencial)</td><td>10–20 M útiles (sin rRNA)</td><td>Pareadas · depleción de rRNA bacteriano, con hebra</td><td>3 o más</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="rs-note">* Millones de fragmentos por muestra (en pareadas, un par R1 + R2 cuenta como uno). Son rangos de uso habitual, no mínimos garantizados.</p>
+
+      <h2>6. Cómo escala el costo</h2>
+      <p>El costo tiene dos partes: una <strong>fija por muestra</strong> (control de calidad y librería) y otra <strong>proporcional a las lecturas</strong> (la secuenciación). Duplicar la profundidad encarece sobre todo la segunda; duplicar las muestras encarece las dos. Por eso, con las mismas lecturas totales, el diseño con más réplicas cuesta algo más. Aun así, suele ser la mejor inversión, porque es el que aporta la potencia estadística.</p>
+      <p>Para dimensionar tu diseño (muestras × condiciones × profundidad), el <a href="../cotizador">NGS Explorador</a> te orienta sobre la configuración, y en <a href="../servicios">servicios y precios</a> tienes el catálogo completo. Con esos datos te preparamos una cotización detallada; el servicio de RNA-Seq incluye asesoría sin costo en diseño experimental, número de réplicas y selección de pipeline.</p>
+
+      <div style="background:#EAF6FB; border-left:3px solid var(--mc-teal); border-radius:8px; padding:16px 20px; margin:20px 0;">
+        <strong style="color:var(--mc-navy-ink); display:block; margin-bottom:6px;">Lista de verificación antes de enviar tus muestras</strong>
+        <ul style="margin:0; font-size:13.5px; line-height:1.65;">
+          <li>¿Tienes claro el objetivo principal (genes, isoformas, lncRNA, miRNA) y la librería que le corresponde?</li>
+          <li>¿Tienes al menos tres réplicas biológicas independientes por condición, más una de reserva?</li>
+          <li>¿Cada lote de extracción incluye todas las condiciones?</li>
+          <li>¿Has comprobado la integridad del ARN (RIN o DV200) frente a los criterios de la librería?</li>
+          <li>¿Sabes si tu cotización cuenta lecturas individuales o pares?</li>
+          <li>¿Tienes una hoja de metadatos con condición, lote, fecha y calidad de cada muestra?</li>
+        </ul>
+      </div>
+
+      <h2>Preguntas rápidas</h2>
+      <p><strong>¿Puedo hacer RNA-Seq sin réplicas?</strong> Obtendrás datos de expresión, pero no podrás estimar la variabilidad ni aplicar un test de expresión diferencial fiable: DESeq2 o edgeR necesitan réplicas para hacerlo. Sin ellas, el resultado es exploratorio.</p>
+      <p><strong>¿Cómo sé si me quedé corto de lecturas?</strong> Submuestrea las lecturas (por ejemplo, al 25 %, 50 % y 75 %) y mira si el número de genes detectados o diferenciales se estabiliza. Si sigue creciendo con claridad, más profundidad ayudaría; si ya se aplanó, el límite está en las réplicas.</p>
+      <p><strong>¿Sirven tres pocillos de la misma placa como réplicas?</strong> Solo si representan la variabilidad sobre la que quieres concluir. Mejor cultivos independientes en días o pases distintos; en animales y plantas, individuos distintos, no varios tejidos u hojas del mismo individuo.</p>
+      <p><strong>¿Y si mi organismo no tiene genoma de referencia?</strong> Habrá que ensamblar un transcriptoma de novo. Suele ayudar secuenciar más a fondo, con lecturas pareadas largas, una muestra o un pool representativo para el ensamblaje, y cuantificar después cada réplica a la profundidad habitual. Las réplicas siguen siendo igual de necesarias.</p>
+
+      <h2>Cómo lo hacemos en Macrogen</h2>
+      <p>Preparamos librerías <strong>TruSeq Stranded mRNA</strong> (poly-A) o de ARN total con <strong>Ribo-Zero</strong> y secuenciamos en <strong>Illumina NovaSeq X Plus</strong>: mRNA-Seq con 6–9 Gb por muestra en 2 × 100 pb, Total RNA-Seq con 9–15 Gb en 2 × 150 pb y small RNA-Seq en single-end de 75 ciclos. El reporte incluye matrices de cuentas (raw, TPM y FPKM), expresión diferencial con DESeq2 o edgeR, PCA, volcano plots, heatmaps y enriquecimiento GO y KEGG.</p>
+      <p>Puedes verlo en el <a href="../assets/docs/sample-reports-interactive/rna-transcriptome-basic-deg/report.html" target="_blank" rel="noopener">reporte interactivo de expresión diferencial</a> y en los PDF de ejemplo de <a href="../assets/docs/sample-reports/rnaseq-mrna-basic.pdf" target="_blank" rel="noopener">mRNA-Seq</a>, <a href="../assets/docs/sample-reports/rnaseq-total.pdf" target="_blank" rel="noopener">Total RNA-Seq</a> y <a href="../assets/docs/sample-reports/smrna-small-rna.pdf" target="_blank" rel="noopener">small RNA</a>. El detalle del servicio está en <a href="../servicios/rna-seq-transcriptoma">RNA-Seq · transcriptoma</a>, y te atendemos en español desde <strong>Madrid</strong> y <strong>Santiago</strong>.</p>
+
+      <div style="background:#F0F4FA; border:1.5px solid var(--mc-border); border-radius:12px; padding:20px 24px; margin:32px 0;">
+        <strong style="color:var(--mc-navy-ink); display:block; margin-bottom:6px; font-size:11px; letter-spacing:1.5px; text-transform:uppercase;">RNA-Seq en tu idioma</strong>
+        <h3 style="margin:0 0 10px; font-size:18px;">¿Diseñamos juntos tu experimento?</h3>
+        <p style="font-size:13.5px; margin:0 0 14px;">Lecturas, réplicas y librería ajustadas a tu pregunta · Illumina NovaSeq X Plus · asesoría sin costo en diseño experimental · soporte en español desde Madrid y Santiago.</p>
+        <a href="../contacto?servicio=rnaseq" class="btn btn-primary" style="font-size:14px;">Solicitar propuesta de RNA-Seq →</a>
+      </div>
+
+      <p style="margin-top:32px; padding-top:24px; border-top:1px solid var(--mc-border); font-size:13px; color:var(--mc-mute);">
+        ¿Dudas sobre cuántas lecturas o réplicas pedir? Escríbenos a <a href="mailto:info-spain@macrogen.com" style="color:var(--mc-teal); font-weight:700;">info-spain@macrogen.com</a> o <a href="mailto:info-chile@macrogen.com" style="color:var(--mc-teal); font-weight:700;">info-chile@macrogen.com</a> y lo revisamos contigo en español.
+      </p>
+    </div>
+  </div>
+</article>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="../assets/img/logo.png" alt="Macrogen" class="logo-img" width="522" height="147" loading="lazy" decoding="async">
+        <h4 style="margin-bottom:6px;" data-i18n="footer.brand_name">Macrogen Iberoamérica</h4>
+        <p style="font-family:var(--mc-font-mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--mc-teal); font-weight:500; margin-bottom:14px;" data-i18n="footer.brand_countries">España · Portugal · Chile · Perú</p>
+        <p data-i18n-html="footer.brand_description">Operación conjunta de Macrogen Spain y Macrogen Chile, sirviendo a la comunidad científica iberoamericana desde dos hubs: Madrid y Santiago.</p>
+        <p style="margin-top:14px;"><strong style="color:#fff;" data-i18n="footer.brand_tagline">One Team. One Macrogen.</strong></p>
+      </div>
+      <div>
+        <h4 data-i18n="footer.services_heading">Servicios</h4>
+        <a href="../servicios/wgs-genoma-completo">WGS</a>
+        <a href="../servicios/wes-exoma">WES</a>
+        <a href="../servicios/rna-seq-transcriptoma">RNA-Seq</a>
+        <a href="../servicios/single-cell">Single Cell</a>
+        <a href="../servicios/metagenomica-16s">Metagenómica</a>
+        <a href="../servicios/secuenciacion-sanger">Secuenciación Sanger</a>
+        <a href="../servicios/sintesis">Síntesis</a>
+        <a href="../servicios" data-i18n="footer.service_view_all">Ver todos →</a>
+      </div>
+      <div>
+        <h4 data-i18n="footer.company_heading">Compañía</h4>
+        <a href="../nosotros" data-i18n="nav.about">Nosotros</a>
+        <a href="../blog" data-i18n="nav.blog">Blog</a>
+        <a href="../cotizador">NGS Explorador</a>
+        <a href="../contacto" data-i18n="nav.contact">Contacto</a>
+      </div>
+      <div>
+        <h4>Recursos</h4>
+        <a href="../recursos">Centro de recursos</a>
+        <a href="../recursos/primer-designer" translate="no">Primer Designer</a>
+        <a href="../recursos/calculadora-de-lecturas" data-i18n="nav.read_calc" translate="no">Calculadora de lecturas</a>
+        <a href="../faq" data-i18n="nav.faq">FAQ</a>
+        <a href="../certificaciones">Certificaciones</a>
+        <a href="../esg">ESG</a>
+        <a href="../newsletter" data-i18n="nav.newsletter">Newsletter</a>
+      </div>
+      <div>
+        <h4 data-i18n="footer.hubs_heading">Hubs</h4>
+        <p style="font-size:12.5px; color:var(--mc-light-blue); line-height:1.7; margin-bottom:14px;">
+          <strong style="color:#fff;">Madrid</strong><br>C. de Martínez Villergas, 52<br>28027 Madrid · España<br>+34 911 138 378
+        </p>
+        <p style="font-size:12.5px; color:var(--mc-light-blue); line-height:1.7; margin-bottom:14px;">
+          <strong style="color:#fff;">Santiago</strong><br>Magdalena 140, Of. 401<br>Las Condes, Santiago · Chile<br>+56 9 5845 1395
+        </p>
+        <a href="mailto:info-spain@macrogen.com" style="font-size:12.5px;">info-spain@macrogen.com</a><a href="mailto:info-chile@macrogen.com" style="font-size:12.5px;">info-chile@macrogen.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n="footer.rights">© 2026 Macrogen Iberoamérica · Agencia de Macrogen Inc. · Todos los derechos reservados.</span>
+      <span>
+        <a href="../privacidad" data-i18n="footer.privacy">Privacidad</a>
+        <a href="../terminos" data-i18n="footer.terms">Términos</a>
+        <a href="https://dna.macrogen.com/?utm_source=web-es" target="_blank" rel="noopener">Portal de pedidos ↗</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js?v=20261211d"></script>
+<script src="../assets/js/i18n.js?v=20261025"></script>
+</body>
+</html>

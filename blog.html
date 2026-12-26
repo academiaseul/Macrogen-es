@@ -442,9 +442,45 @@
     </div>
 
     <!-- ========== 3 · NGS · GUÍAS TÉCNICAS ========== -->
-    <h2 id="ngs-guias" style="font-size:24px; color:var(--mc-navy-ink); margin:0 0 16px; padding-left:10px; border-left:5px solid var(--mc-teal); padding-top:6px; padding-bottom:6px; scroll-margin-top:150px;">🔬 NGS · Guías técnicas <span style="font-size:13px; color:var(--mc-mute); font-weight:500; margin-left:8px;">8 guías · De novo · WGS · WES · Oligos · Cobertura</span></h2>
+    <h2 id="ngs-guias" style="font-size:24px; color:var(--mc-navy-ink); margin:0 0 16px; padding-left:10px; border-left:5px solid var(--mc-teal); padding-top:6px; padding-bottom:6px; scroll-margin-top:150px;">🔬 NGS · Guías técnicas <span style="font-size:13px; color:var(--mc-mute); font-weight:500; margin-left:8px;">9 guías · De novo · WGS · WES · Oligos · Cobertura</span></h2>
     <p style="color:var(--mc-mute); margin:0 0 24px; font-size:14px;">Matrices de decisión, comparativas técnicas y guías de diseño para servicios NGS y síntesis.</p>
     <div class="grid grid-3" style="margin-bottom:60px;">
+
+      <a href="blog/rna-seq-lecturas-replicas" class="post-card" style="text-decoration:none; color:inherit;">
+        <div class="post-thumb" style="background:#0A1929; position:relative; padding:32px 14px 6px; display:flex; gap:8px; align-items:stretch;">
+          <div style="position:absolute; top:12px; left:12px; background:rgba(255,255,255,0.95); color:#001E62; font-size:9px; letter-spacing:1.5px; font-weight:700; padding:3px 9px; border-radius:3px; text-transform:uppercase; box-shadow:0 1px 4px rgba(0,0,0,0.2); z-index:2;">★ Nuevo</div>
+          <!-- A · más profundidad, menos réplicas -->
+          <div style="flex:1; position:relative; z-index:1; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.18); border-radius:6px; padding:4px 8px; text-align:center; color:#C9D6E8;">
+            <div style="font-size:7px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; opacity:0.9;">Profundidad</div>
+            <svg viewBox="0 0 60 20" style="width:100%; height:20px; display:block; margin:3px 0 2px;" aria-hidden="true">
+              <rect x="14" y="0" width="8" height="20" rx="1" fill="#8FA3BF"/>
+              <rect x="26" y="0" width="8" height="20" rx="1" fill="#8FA3BF"/>
+              <rect x="38" y="0" width="8" height="20" rx="1" fill="#8FA3BF"/>
+            </svg>
+            <div style="font-size:9px; font-weight:800; line-height:1.2;">3 × 60 M</div>
+          </div>
+          <!-- B · más réplicas, misma suma de lecturas -->
+          <div style="flex:1; position:relative; z-index:1; background:linear-gradient(135deg,#001E62,#007368); border-radius:6px; padding:4px 8px; text-align:center; color:#fff;">
+            <div style="font-size:7px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; opacity:0.9;">Réplicas</div>
+            <svg viewBox="0 0 60 20" style="width:100%; height:20px; display:block; margin:3px 0 2px;" aria-hidden="true">
+              <rect x="4" y="10" width="7" height="10" rx="1" fill="#00BFB2"/>
+              <rect x="13.5" y="10" width="7" height="10" rx="1" fill="#00BFB2"/>
+              <rect x="23" y="10" width="7" height="10" rx="1" fill="#00BFB2"/>
+              <rect x="32.5" y="10" width="7" height="10" rx="1" fill="#00BFB2"/>
+              <rect x="42" y="10" width="7" height="10" rx="1" fill="#00BFB2"/>
+              <rect x="51.5" y="10" width="7" height="10" rx="1" fill="#00BFB2"/>
+            </svg>
+            <div style="font-size:9px; font-weight:800; line-height:1.2;">6 × 30 M ✓</div>
+          </div>
+        </div>
+        <div class="post-body">
+          <div class="post-meta"><span class="cat">NGS · RNA-Seq</span> · 26 dic 2026 · 10 min lectura</div>
+          <h3>¿Cuántas lecturas y réplicas necesito para RNA-Seq? Guía de diseño experimental</h3>
+          <p>Lecturas por muestra según el objetivo (genes, isoformas, lncRNA, small RNA, bacterias), por qué las réplicas biológicas pesan más que la profundidad y una tabla de decisión para planificar tu experimento.</p>
+          <span class="read-more">Leer artículo →</span>
+        </div>
+      </a>
+
 
       <a href="blog/control-calidad-adn-arn-ngs" class="post-card" style="text-decoration:none; color:inherit;">
         <div class="post-thumb" style="background:#0A1929; position:relative; padding:30px 16px 8px; display:flex; align-items:center; gap:8px;">
